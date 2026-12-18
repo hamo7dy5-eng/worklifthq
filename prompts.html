@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkliftHQ | 20 Expert AI Prompts Vault</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1018' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M16 44L28 22L36 36L48 18' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='18' r='4.5' fill='%2310b981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #111724;
+      --surface-2: #0a0f18;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 158, 11, 0.35);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.12);
+      --emerald: #10b981;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --subtle: #d1d5db;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(ellipse at 15% 0%, rgba(245, 158, 11, 0.09), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(8, 11, 16, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; text-decoration: none; color: #fff; letter-spacing: -0.3px; }
+    .brand span.gold { color: var(--gold-light); }
+    .logo-svg { width: 34px; height: 34px; display: block; }
+    .actions { display: flex; gap: 8px; }
+    .btn-top {
+      font-family: inherit; font-size: 13px; font-weight: 700;
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04); color: #f3f4f6; cursor: pointer; text-decoration: none;
+    }
+    .btn-print { background: linear-gradient(135deg, var(--gold-light), #d97706); color: #080b10; border: none; }
+
+    .hero { padding: 36px 0 22px; text-align: center; }
+    .hero .tag {
+      display: inline-block; background: var(--gold-soft); border: 1px solid var(--border-gold);
+      color: var(--gold-light); font-size: 12px; font-weight: 800; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 12px; letter-spacing: 0.3px;
+    }
+    .hero h1 { font-size: clamp(25px, 4vw, 36px); font-weight: 900; letter-spacing: -0.7px; margin-bottom: 10px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px; }
+
+    .controls { margin: 22px 0 26px; display: flex; flex-direction: column; gap: 12px; }
+    .search-input {
+      width: 100%; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: #fff; font-family: inherit; font-size: 14.5px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px;
+      border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--subtle); cursor: pointer;
+    }
+    .filter-btn.active { background: var(--gold); color: #080b10; border-color: var(--gold); font-weight: 700; }
+
+    .grid { display: grid; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px 22px 18px; page-break-inside: avoid; transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--border-gold); }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .badge-cat {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge-fw {
+      font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
+      background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold);
+    }
+    .card h2 { font-size: 17.5px; font-weight: 800; color: #fff; }
+    .prompt-text {
+      background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+      border-radius: 11px; padding: 14px 16px; font-size: 13.5px; color: #e5e7eb;
+      white-space: pre-line; line-height: 1.7; margin-bottom: 10px;
+    }
+    .card-tip { font-size: 12.5px; color: var(--muted); }
+    .card-tip strong { color: #fde68a; }
+    .copy-btn {
+      font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px;
+      border-radius: 9px; border: 1px solid var(--border-gold); background: var(--gold-soft);
+      color: var(--gold-light); cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn.copied { background: rgba(16, 185, 129, 0.18); border-color: var(--emerald); color: #6ee7b7; }
+
+    footer { text-align: center; margin-top: 38px; color: var(--muted); font-size: 13px; }
+
+    @media print {
+      body { background: #fff !important; color: #111827 !important; padding: 0; }
+      .topbar, .controls, .copy-btn { display: none !important; }
+      .card { background: #fff !important; border: 1px solid #cbd5e1 !important; margin-bottom: 12px; }
+      .card h2 { color: #0f172a !important; }
+      .prompt-text { background: #f8fafc !important; color: #1e293b !important; border: 1px solid #cbd5e1 !important; border-left: 3px solid #d97706 !important; }
+      .badge-cat, .badge-fw { color: #0f172a !important; background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; }
+      .card-tip, .hero p { color: #334155 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./index.html">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wlGrad2" x1="10" y1="50" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d97706"/>
+              <stop offset="55%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="url(#wlGrad2)" stroke-width="2.5"/>
+          <path d="M16 44L27 23L35 37L47 18" stroke="url(#wlGrad2)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="4.2" fill="#10b981"/>
+        </svg>
+        <span>Worklift<span class="gold">HQ</span></span>
+      </a>
+      <div class="actions">
+        <a class="btn-top" href="./index.html">Home</a>
+        <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="tag">20 EXPERT PROMPTS • CRAFT • RISEN • CO-STAR • COT</div>
+      <h1>WorkliftHQ AI Prompt Vault</h1>
+      <p>Replace bracketed fields <code>[like this]</code> with your own details and paste directly into ChatGPT, Claude, or Gemini.</p>
+    </section>
+
+    <section class="controls">
+      <input id="searchInput" class="search-input" type="text" placeholder="Search prompts (e.g. resume, PDF, decision, SEO, hook)...">
+      <div class="filters">
+        <button class="filter-btn active" data-cat="all">All (20)</button>
+        <button class="filter-btn" data-cat="career">Career & Jobs (5)</button>
+        <button class="filter-btn" data-cat="prod">Productivity (5)</button>
+        <button class="filter-btn" data-cat="study">Rapid Learning (5)</button>
+        <button class="filter-btn" data-cat="marketing">Marketing & Content (5)</button>
+      </div>
+    </section>
+
+    <section class="grid" id="promptsGrid"></section>
+
+    <footer>© 2026 WorkliftHQ — Click "Save as PDF" above to keep your permanent copy.</footer>
+  </main>
+
+  <script>
+    const prompts = [
+      {
+        id: 1, cat: "career", catLabel: "Career & Jobs", fw: "RISEN",
+        title: "ATS Resume Bullet Rewriter & Keyword Gap Audit",
+        text: `Role: You are a senior technical recruiter and ATS optimization specialist.\nInstructions: Compare my resume against the target job description below.\nSteps:\n1) List the top 10 hard skills and keywords present in the job posting but missing or weak in my resume.\n2) Rewrite 5 of my experience bullets using (Strong Action Verb + Specific Task + Quantified Outcome) without inventing any experience I do not have.\n3) Write a sharp 2-sentence professional summary tailored to this exact role.\nJob Description: [Paste JD]\nMy Resume: [Paste Resume]`,
+        tip: "Run this before applying to any competitive role to lift interview callbacks."
+      },
+      {
+        id: 2, cat: "career", catLabel: "Career & Jobs", fw: "STAR Method",
+        title: "Mock Behavioral Interviewer & STAR Answer Builder",
+        text: `Role: Hiring manager interviewing me for [Job Title] at a [Company Type/Industry] company.\nTask: Give me the 5 toughest behavioral and role-specific questions I am likely to face.\nFor each question:\n- Explain what the interviewer is actually testing.\n- Provide a fill-in-the-blank STAR template (Situation, Task, Action, Result).\n- Flag one common red-flag answer to avoid.\nAfterward, ask if I want to practice live one question at a time.`,
+        tip: "Follow up by pasting your draft answer and asking it to score you 1–10."
+      },
+      {
+        id: 3, cat: "career", catLabel: "Career & Jobs", fw: "CO-STAR",
+        title: "Cold Outreach / Freelance Pitch That Actually Gets Replies",
+        text: `Context: I am reaching out to [Target Persona, e.g., e-commerce founder] to offer [Your Service].\nObjective: Start a conversation or book a 10-minute call—not force a hard sale.\nStyle & Tone: Direct, human, respectful, zero corporate buzzwords or robotic sales clichés.\nAudience: A busy person skimming this on their phone in 10 seconds.\nResponse: Write 2 distinct messages under 75 words each with: a specific observation, one concrete value point, and a low-friction closing question.`,
+        tip: "Works great for LinkedIn DMs, cold emails, and freelance proposals."
+      },
+      {
+        id: 4, cat: "career", catLabel: "Career & Jobs", fw: "CRAFT",
+        title: "Salary Negotiation Script & Counter-Offer Strategy",
+        text: `Context: I received an offer of [Current Offer] for [Job Title] with [Years of Experience]. Market range I researched is [Range].\nRole: Career negotiation coach.\nAction: Write a calm, collaborative email counter-offering [Target Number] anchored in specific value I bring, plus a fallback ask (signing bonus, remote flexibility, or 6-month review).\nFormat: Ready-to-send email + 3 objections the recruiter might raise with concise replies.\nTone: Confident, warm, and non-confrontational.`,
+        tip: "Always verify current market ranges before filling in your target number."
+      },
+      {
+        id: 5, cat: "career", catLabel: "Career & Jobs", fw: "CRAFT",
+        title: "Executive Line Editor (Cut Fluff, Keep Your Voice)",
+        text: `Context: I drafted the text below and need it publication-ready.\nRole: Senior editor at a top business publication.\nAction:\n1) Return a tightened, crystal-clear rewrite that preserves my core meaning while cutting filler and repetition.\n2) List the top 3 edits you made and why they improved readability.\n3) Provide a punchy version that is roughly 50% shorter.\nTone: [Direct / Friendly / Formal].\nDraft: [Paste Draft]`,
+        tip: "Drop rough emails, cover letters, or blog intros in here for instant polish."
+      },
+      {
+        id: 6, cat: "prod", catLabel: "Productivity", fw: "RISEN",
+        title: "Daily Chaos to Eisenhower Priority Time-Blocks",
+        text: `Role: Executive productivity coach.\nInstructions: Here is my messy to-do list for today: [Paste Tasks]. I have [X] hours of realistic focus time.\nSteps:\n1) Sort every task into the Eisenhower Matrix (Do Now / Schedule / Delegate or Minimize / Drop).\n2) Select ONLY 3 Most Important Tasks (MITs) and map them into realistic time blocks with 10-minute buffers.\n3) Explicitly name which items I should defer so I stop overloading my day.\nNarrowing: Keep the plan achievable at 80% energy—not a fantasy schedule.`,
+        tip: "Use this in 2 minutes every morning before checking email or social apps."
+      },
+      {
+        id: 7, cat: "prod", catLabel: "Productivity", fw: "Chain-of-Thought",
+        title: "High-Stakes Decision Matrix & Risk Audit",
+        text: `I need to decide between:\n- Option A: [Option A]\n- Option B: [Option B]\nMy real constraints (time, budget, risk tolerance, goal): [Constraints].\nThink step by step:\n1) Score both options from 1–10 on expected upside, downside risk, speed to results, and reversibility.\n2) For each option, identify the most likely failure point and how to prevent it.\n3) End with one clear recommendation tied strictly to my constraints, plus a low-cost test I can run this week.`,
+        tip: "Ideal for career pivots, software purchases, or side-project bets."
+      },
+      {
+        id: 8, cat: "prod", catLabel: "Productivity", fw: "CRAFT",
+        title: "Turn Any Vague Goal Into a 30-Day Execution Sprint",
+        text: `Context: I want to achieve [Goal] within 30 days using only [X] minutes per day.\nRole: Pragmatic agile project manager.\nAction: Break the goal into 4 weekly sprints. For each week specify: one concrete deliverable, daily tasks capped at [X] minutes, and one measurable indicator that proves real progress. Add a brief warning about the #1 bottleneck that usually derails this goal.\nFormat: Clean week-by-week table.\nTone: Realistic, zero motivational fluff.`,
+        tip: "Great for launching a blog, digital product, portfolio, or study sprint."
+      },
+      {
+        id: 9, cat: "prod", catLabel: "Productivity", fw: "RTF",
+        title: "Meeting & Long Video Transcript Action Extractor",
+        text: `Role: Sharp executive assistant.\nTask: Analyze the transcript below and extract ONLY:\n- Final decisions made\n- Action items table (Task | Owner | Deadline if mentioned)\n- Open questions requiring follow-up\nFormat: Concise bullet points and one table. Do not invent facts absent from the text.\nTranscript: [Paste Transcript]`,
+        tip: "Paste raw Zoom, Teams, or YouTube transcripts to skip re-watching."
+      },
+      {
+        id: 10, cat: "prod", catLabel: "Productivity", fw: "RISEN",
+        title: "20-Minute Anti-Procrastination Reset",
+        text: `Role: Behavioral habits specialist.\nInstructions: I have been putting off [Task] for [Duration] because it feels overwhelming or unclear.\nSteps:\n1) Identify the most likely root cause (ambiguity, perfectionism, or sheer size).\n2) Design a "minimum viable version" I can complete in 20 minutes to break inertia.\n3) Give me the single 2-minute physical starter action to do right now.\nEnd Goal: Immediate momentum without waiting for motivation.`,
+        tip: "Commit strictly to the 2-minute starter action—momentum handles the rest."
+      },
+      {
+        id: 11, cat: "study", catLabel: "Rapid Learning", fw: "Feynman + Active Recall",
+        title: "Deep PDF & Textbook Chapter Comprehension Coach",
+        text: `Role: Expert university tutor.\nContext: I need genuine understanding of the text below—not rote memorization.\nTask (in order):\n1) Explain the core thesis using the Feynman Technique (plain English, one everyday analogy, one concrete example).\n2) Extract the 5 highest-yield concepts or formulas likely to be tested.\n3) Ask me 3 conceptual questions and STOP. Wait for my reply before grading me and pointing out gaps.\nConstraint: Stay strictly faithful to the provided text.\nText: [Paste Text or Upload PDF]`,
+        tip: "Pairs especially well with NotebookLM, Gemini, or ChatGPT PDF uploads."
+      },
+      {
+        id: 12, cat: "study", catLabel: "Rapid Learning", fw: "Pareto 80/20",
+        title: "Accelerated 80/20 Skill Roadmap",
+        text: `Role: Curriculum designer.\nTask: Build a fast-track plan to reach practical competence in [Skill] in [Days/Weeks] at [Hours/Day] hours per day.\nInclude:\n- The vital 20% of sub-skills that deliver 80% of real-world results (cut fluff).\n- A weekly mini-project to prove mastery.\n- The 3 most common beginner traps and how to avoid them.\nFormat: Table (Week | Focus | Mini-Project | Done Criteria).`,
+        tip: "Use this for Python, Excel, Figma, SEO, copywriting, or a new language."
+      },
+      {
+        id: 13, cat: "study", catLabel: "Rapid Learning", fw: "RTF",
+        title: "Anki & Flashcard Deck Generator",
+        text: `Role: Assessment designer specializing in spaced repetition.\nTask: Convert the notes below into 12 atomic flashcards targeting distinctions, cause-and-effect, and high-value definitions.\nFormat: Two-column table (Front: Precise Question | Back: Concise 1–2 Sentence Answer) ready for CSV/Anki import.\nNotes: [Paste Notes]`,
+        tip: "Paste the table directly into Google Sheets, export CSV, and import to Anki."
+      },
+      {
+        id: 14, cat: "study", catLabel: "Rapid Learning", fw: "Chain-of-Thought",
+        title: "Strict Exam Simulator (Graded Step by Step)",
+        text: `Act as a strict examiner for [Subject] at [High School / University / Certification] level.\nGenerate 5 progressively harder questions (from recall to applied analysis).\nRule: Output ONLY the questions first and pause. Do NOT reveal answers.\nOnce I submit my answers, grade each one step by step: score out of 10, exact flaw in my reasoning, and the model answer.`,
+        tip: "Testing yourself under pressure beats re-reading notes every time."
+      },
+      {
+        id: 15, cat: "study", catLabel: "Rapid Learning", fw: "CRAFT",
+        title: "Side-by-Side Concept Clarifier (Stop Mixing Them Up)",
+        text: `Context: I keep confusing [Concept A] and [Concept B] on tests and in practice.\nRole: Subject-matter expert.\nAction: State the single sharpest distinction in one sentence each, build a comparison table (Definition | When to Use | Classic Example | Most Common Exam Trap), and finish with one diagnostic question.\nFormat: Crisp table + 1 question.\nTone: Plain and direct.`,
+        tip: "Fantastic for finance, stats, law, medicine, and software engineering."
+      },
+      {
+        id: 16, cat: "marketing", catLabel: "Marketing & Content", fw: "RISEN",
+        title: "Landing Page Conversion Audit (CRO Teardown)",
+        text: `Role: Senior conversion rate optimization (CRO) specialist.\nInstructions: Audit my landing page copy targeting [Audience].\nSteps:\n1) Identify the 3 biggest clarity or trust leaks causing visitors to bounce.\n2) Score the headline and primary CTA strength (1–10) with blunt reasoning.\n3) Write 3 stronger headline alternatives and 2 higher-converting CTA button variations.\nNarrowing: Focus strictly on copy and visitor psychology—no vague design platitudes.\nCopy: [Paste Landing Page Copy]`,
+        tip: "Use this on every Gumroad, Payhip, or direct-link landing page you ship."
+      },
+      {
+        id: 17, cat: "marketing", catLabel: "Marketing & Content", fw: "Few-Shot",
+        title: "Viral Short-Form Hook Generator (TikTok / Reels / Shorts)",
+        text: `Write 10 scroll-stopping 3-second hooks for a 20-second video about [Topic] targeting [Audience].\nMatch the rhythm and punch of these patterns (do NOT copy their content):\n- "If you're still doing [common mistake], here's why [painful result] keeps happening."\n- "One free tool saved me two hours this week—here's the exact workflow."\n- "The gap between [average result] and [great result] is usually just 3 lines."\nConstraints: Under 12 words per hook, curiosity-driven, zero clickbait lies.`,
+        tip: "Swap only the first 3 seconds to test which hook drives the highest retention."
+      },
+      {
+        id: 18, cat: "marketing", catLabel: "Marketing & Content", fw: "CRAFT",
+        title: "Low-Competition Long-Tail SEO Content Map",
+        text: `Context: I run a content site in the [Niche] niche targeting [Audience].\nRole: Senior SEO strategist focused on high-RPM informational queries.\nAction: Generate 15 long-tail blog post ideas with low competition and clear search intent.\nFormat: Table (Article Title | Target Keyword | Search Intent | Angle That Beats Existing Results).\nTone: Data-minded and practical.`,
+        tip: "Feed these directly into your 30-day Blogger AdSense publishing calendar."
+      },
+      {
+        id: 19, cat: "marketing", catLabel: "Marketing & Content", fw: "CO-STAR",
+        title: "High-Converting Digital Product Sales Page (Gumroad / Etsy)",
+        text: `Context: I am launching a digital product called [Product Name] priced at [Price] solving [Core Problem].\nObjective: Turn skeptical scanners into confident buyers without pushy hype.\nStyle & Tone: Clear, tangible, benefit-led, transparent.\nAudience: [Target Buyer].\nResponse:\n1) Benefit-driven headline + concise subheadline\n2) "What's Inside" bullet breakdown\n3) "Who This Is For / Not For"\n4) Two crisp FAQ answers handling the top buying objections.`,
+        tip: "Paste straight into your Gumroad, Payhip, or Etsy listing description."
+      },
+      {
+        id: 20, cat: "marketing", catLabel: "Marketing & Content", fw: "RTF",
+        title: "1-to-4 Content Repurposing Engine",
+        text: `Role: Growth content distributor.\nTask: Repurpose the blog post or idea below into 4 coordinated traffic assets pointing back to the same link:\n1) 20-second faceless short-form video script (Hook + Demo + CTA)\n2) Pinterest Pin SEO Title, keyword-rich description (under 400 chars), and 5 tags\n3) Value-first Reddit/LinkedIn post (90% standalone help, 10% subtle link mention)\n4) 2-sentence newsletter teaser.\nSource: [Paste Article or Summary]`,
+        tip: "This is how you drive traffic to every blog post and product in under 15 minutes."
+      }
+    ];
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function safeCopy(text, onDone) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(onDone).catch(() => { fallbackCopy(text); onDone(); });
+      } else {
+        fallbackCopy(text); onDone();
+      }
+    }
+
+    const grid = document.getElementById("promptsGrid");
+    const searchInput = document.getElementById("searchInput");
+    let activeCat = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      grid.innerHTML = "";
+      const filtered = prompts.filter(p => {
+        const matchCat = activeCat === "all" || p.cat === activeCat;
+        const matchQ = !q || (p.title + " " + p.text + " " + p.fw + " " + p.catLabel).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card" style="text-align:center;color:#9ca3af;">No matching prompts found. Try another keyword.</div>`;
+        return;
+      }
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-head">
+            <div>
+              <div class="badges">
+                <span class="badge-cat">${p.catLabel}</span>
+                <span class="badge-fw">${p.fw}</span>
+              </div>
+              <h2>${p.id}. ${p.title}</h2>
+            </div>
+            <button class="copy-btn" data-id="${p.id}">Copy Prompt</button>
+          </div>
+          <div class="prompt-text" id="pt-${p.id}">${p.text}</div>
+          <div class="card-tip"><strong>Pro Tip:</strong> ${p.tip}</div>
+        `;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const text = document.getElementById("pt-" + btn.dataset.id).innerText;
+          safeCopy(text, () => {
+            btn.classList.add("copied");
+            btn.innerText = "Copied ✓";
+            setTimeout(() => { btn.classList.remove("copied"); btn.innerText = "Copy Prompt"; }, 1500);
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeCat = b.dataset.cat;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
