@@ -118,6 +118,49 @@
       .badge-cat, .badge-fw { color: #0f172a !important; background: #f1f5f9 !important; border: 1px solid #cbd5e1 !important; }
       .card-tip, .hero p { color: #334155 !important; }
     }
+
+    .wl-cross-hub {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .wl-cross-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .wl-cross-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
+    .wl-cross-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 8px;
+    }
+    .wl-cross-tag.green {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .wl-cross-card h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 4px; }
+    .wl-cross-card p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+    .wl-cross-cta { font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .wl-cross-card.green-card .wl-cross-cta { color: #6ee7b7; }
+    @media (max-width: 720px) { .wl-cross-hub { grid-template-columns: 1fr; } }
+    @media print { .wl-cross-hub, .btn-nav-extra { display: none !important; } }
   </style>
 </head>
 <body>
@@ -139,6 +182,8 @@
         <span>Worklift<span class="gold">HQ</span></span>
       </a>
       <div class="actions">
+        <a class="btn-top btn-nav-extra" href="./planner.html">Weekly Planner</a>
+        <a class="btn-top btn-nav-extra" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
         <a class="btn-top" href="./index.html">Home</a>
         <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
       </div>
@@ -164,6 +209,25 @@
     </section>
 
     <section class="grid" id="promptsGrid"></section>
+
+    <section class="wl-cross-hub" aria-label="More WorkliftHQ resources">
+      <a class="wl-cross-card" href="./planner.html">
+        <div>
+          <span class="wl-cross-tag">NEW TOOL</span>
+          <h3>15-Minute Sunday Reset Planner</h3>
+          <p>Turn these prompts into action with an interactive weekly planner featuring browser auto-save, habit scoring, and PDF export.</p>
+        </div>
+        <span class="wl-cross-cta">Open Weekly Planner →</span>
+      </a>
+      <a class="wl-cross-card green-card" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
+        <div>
+          <span class="wl-cross-tag green">FULL GUIDES</span>
+          <h3>Read WorkliftHQ Editorial Blog</h3>
+          <p>Step-by-step articles on ATS resume tailoring, prompt engineering mastery, AI study workflows, and burnout-free planning.</p>
+        </div>
+        <span class="wl-cross-cta">Read Full Guides ↗</span>
+      </a>
+    </section>
 
     <footer>© 2026 WorkliftHQ — Click "Save as PDF" above to keep your permanent copy.</footer>
   </main>
