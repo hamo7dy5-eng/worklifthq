@@ -3,604 +3,499 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WorkliftHQ | The 15-Minute Sunday Reset & Weekly Focus Planner</title>
+  <title>WorkliftHQ | Free 15-Minute Sunday Reset & Weekly Focus Planner</title>
+  <meta name="description" content="Plan a realistic week in 15 minutes without burnout. Interactive weekly focus planner with browser auto-save, habit scoring, AI reset prompt, and print-ready PDF export.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1018' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M16 44L28 22L36 36L48 18' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='18' r='4.5' fill='%2310b981'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #0f172a;
-      --slate: #334155;
-      --muted: #64748b;
-      --gold: #d97706;
-      --gold-soft: #fef3c7;
-      --emerald: #059669;
-      --line: #cbd5e1;
-      --surface: #f8fafc;
+      --bg: #080b10;
+      --surface: #111724;
+      --surface-2: #0d1320;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 158, 11, 0.35);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.12);
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --subtle: #cbd5e1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      background: #e2e8f0;
-      color: var(--ink);
-      line-height: 1.5;
-      padding: 20px 12px 48px;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(245, 158, 11, 0.11), transparent 45%),
+        radial-gradient(ellipse at 85% 15%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
     }
-    .toolbar {
-      max-width: 850px;
-      margin: 0 auto 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: #0c1018;
-      color: #f8fafc;
-      padding: 12px 18px;
-      border-radius: 12px;
-    }
-    .toolbar span { font-size: 13.5px; font-weight: 600; }
-    .toolbar .btns { display: flex; gap: 8px; }
-    .btn {
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      padding: 8px 16px; border-radius: 8px; border: none; cursor: pointer;
-    }
-    .btn-gold { background: #f59e0b; color: #080b10; }
-    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
 
-    .page {
-      max-width: 850px;
-      min-height: 1050px;
-      margin: 0 auto 24px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 44px 42px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10);
-      page-break-after: always;
-      position: relative;
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 11, 16, 0.80);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 11px; font-weight: 900; font-size: 20px; letter-spacing: -0.4px; }
+    .logo-svg { width: 38px; height: 38px; display: block; filter: drop-shadow(0 6px 16px rgba(245, 158, 11, 0.22)); }
+    .logo-word span { color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: 10px; }
+    .nav-ghost { font-size: 13.5px; font-weight: 600; color: var(--subtle); padding: 8px 12px; border-radius: 9px; transition: 0.2s; }
+    .nav-ghost:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      transition: 0.2s;
+    }
+    .nav-btn:hover { background: var(--gold); color: #080b10; }
+
+    .hero {
+      padding: 72px 0 52px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(32px, 4.6vw, 50px); line-height: 1.12; font-weight: 900; letter-spacing: -1.1px; margin-bottom: 16px; }
+    .gold-grad {
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 65%, #d97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p.lead { font-size: 17px; color: var(--subtle); max-width: 560px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #080b10;
+      box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(245, 158, 11, 0.38); }
+    .btn-emerald {
+      background: linear-gradient(135deg, #10b981, var(--emerald-dark));
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28);
+    }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--border-gold); color: var(--gold-light); }
+
+    .metrics { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .metric strong { display: block; font-size: 20px; font-weight: 900; color: #fff; }
+    .metric span { font-size: 12.5px; color: var(--muted); }
+
+    .preview-card {
+      background: linear-gradient(160deg, #131b2b 0%, #0b101b 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.6px; }
+    .preview-top .tag { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; padding: 3px 10px; border-radius: 999px; }
+    .preview-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+    .preview-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .feature-list { display: grid; gap: 9px; }
+    .feature-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    .sec-head { text-align: center; margin-bottom: 24px; }
+    .sec-head h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 900; letter-spacing: -0.6px; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    .pages-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 48px; }
+    .page-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .page-num { font-size: 11.5px; font-weight: 800; color: var(--gold-light); letter-spacing: 0.6px; margin-bottom: 8px; }
+    .page-tile h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .page-tile p { font-size: 13.5px; color: var(--muted); }
+
+    .unlock-panel {
+      margin: 20px 0 46px;
+      padding: 40px 28px;
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.10), rgba(16, 185, 129, 0.07) 60%, var(--surface));
+      border: 1px solid var(--border-gold);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .unlock-panel h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; margin-bottom: 10px; }
+    .unlock-panel > p { color: var(--subtle); max-width: 560px; margin: 0 auto 24px; font-size: 15px; }
+
+    .progress-area { display: none; max-width: 420px; margin: 18px auto 0; }
+    .bar-bg { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 8px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.2s linear; }
+    .status-text { font-size: 13px; color: var(--subtle); font-weight: 600; }
+
+    .unlocked-box {
+      display: none;
+      margin-top: 20px;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .unlocked-box h3 { color: #6ee7b7; font-size: 18px; margin-bottom: 12px; }
+    .redirect-note { font-size: 13px; color: #a7f3d0; margin-top: 10px; }
+    .cancel-auto {
+      background: none;
+      border: none;
+      color: var(--subtle);
+      text-decoration: underline;
+      font-family: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .hub-section { margin: 12px 0 42px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
     }
-    .page:last-of-type { page-break-after: auto; }
-
-    /* Cover Page */
-    .cover {
-      background: radial-gradient(circle at 80% 15%, #1e293b 0%, #080b10 70%);
-      color: #f8fafc;
-      justify-content: space-between;
-      padding: 58px 50px;
-    }
-    .logo-row { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; font-size: 22px; letter-spacing: -0.4px; }
-    .logo-row span.gold { color: #fbbf24; }
-    .cover-main { margin: 56px 0; }
-    .cover-badge {
+    .hub-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
+    .hub-badge {
       display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(245,158,11,0.45);
-      background: rgba(245,158,11,0.14);
-      color: #fbbf24;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      margin-bottom: 22px;
-    }
-    .cover h1 {
-      font-size: 46px;
-      line-height: 1.1;
-      letter-spacing: -1.3px;
-      font-weight: 900;
-      margin-bottom: 18px;
-    }
-    .cover h1 span { color: #f59e0b; }
-    .cover p.lead { font-size: 18px; color: #cbd5e1; max-width: 560px; margin-bottom: 34px; }
-    .cover-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 580px; }
-    .cover-item {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.10);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-    .cover-item strong { display: block; color: #fde68a; margin-bottom: 2px; font-size: 13px; }
-    .cover-foot {
-      border-top: 1px solid rgba(255,255,255,0.12);
-      padding-top: 18px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: #94a3b8;
-    }
-
-    /* Inner Pages Header */
-    .p-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 12px;
-      margin-bottom: 22px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .p-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.7px; color: var(--gold); text-transform: uppercase; }
-    .p-head h2 { font-size: 24px; font-weight: 900; letter-spacing: -0.5px; }
-    .week-box { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
-    .week-box input {
-      border: none; border-bottom: 1.5px dashed #64748b; padding: 3px 6px;
-      font-family: inherit; font-size: 13px; width: 150px; outline: none;
-    }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
-    .box {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 14px 16px;
-      background: var(--surface);
-    }
-    .box.gold { background: #fffbeb; border-color: #fcd34d; }
-    .box.dark { background: #0f172a; color: #f8fafc; border-color: #0f172a; }
-    .box h3 { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-    .box.dark h3 { color: #fbbf24; }
-    textarea {
-      width: 100%; border: none; background: transparent; font-family: inherit;
-      font-size: 13.5px; line-height: 1.6; resize: none; outline: none; color: inherit;
-    }
-    .prio-list { display: grid; gap: 10px; }
-    .prio-row {
-      display: flex; align-items: center; gap: 10px;
-      background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 9px 12px;
-    }
-    .prio-num {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: #fff;
-      font-size: 12px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0;
-    }
-    .prio-row input { border: none; width: 100%; outline: none; font-family: inherit; font-size: 13.5px; }
-
-    /* Days grid */
-    .days { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    .day {
-      border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px;
-    }
-    .day-head {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 8px;
-    }
-    .day-head strong { font-size: 14px; font-weight: 800; }
-    .day-head span { font-size: 11px; color: var(--gold); font-weight: 700; }
-    .task { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-    .task input[type="checkbox"] { width: 15px; height: 15px; accent-color: var(--emerald); flex-shrink: 0; }
-    .task input[type="text"] {
-      border: none; border-bottom: 1px solid #e2e8f0; width: 100%;
-      font-family: inherit; font-size: 12.8px; padding: 2px 0; outline: none;
-    }
-
-    /* Habit Table */
-    table.habits { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 13px; }
-    table.habits th, table.habits td { border: 1px solid var(--line); padding: 9px 6px; text-align: center; }
-    table.habits th { background: #0f172a; color: #fff; font-weight: 700; font-size: 12px; }
-    table.habits td.h-name { text-align: left; width: 42%; }
-    table.habits td.h-name input { width: 100%; border: none; outline: none; font-family: inherit; font-size: 13px; }
-    table.habits input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--emerald); cursor: pointer; }
-
-    .score-banner {
-      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 12px;
-      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 18px;
-    }
-    .score-banner strong { font-size: 15px; color: #065f46; }
-    .score-num { font-size: 22px; font-weight: 900; color: #047857; }
-
-    .p-foot {
-      border-top: 1px solid #e2e8f0;
-      padding-top: 10px;
-      margin-top: 16px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .prompt-strip {
-      background: #0f172a; color: #e2e8f0; border-left: 4px solid #f59e0b;
-      border-radius: 10px; padding: 14px 16px; font-size: 12.5px; line-height: 1.65;
-    }
-    .prompt-strip strong { color: #fbbf24; }
-
-    @media (max-width: 680px) {
-      .page { padding: 26px 20px; min-height: auto; }
-      .cover h1 { font-size: 32px; }
-      .grid-2, .days, .cover-grid { grid-template-columns: 1fr; }
-    }
-    @media print {
-      body { background: #fff; padding: 0; }
-      .toolbar { display: none !important; }
-      .page {
-        box-shadow: none; border-radius: 0; margin: 0;
-        max-width: 100%; min-height: 100vh; padding: 28px 30px;
-      }
-    }
-
-    .save-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(16, 185, 129, 0.16);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 11px;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 10px;
     }
-    .toolbar a.btn-link {
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      background: rgba(255,255,255,0.08);
-      color: #e2e8f0;
-      border: 1px solid rgba(255,255,255,0.12);
-    }
-    .toolbar a.btn-link:hover { background: rgba(255,255,255,0.16); }
-    .score-bar-wrap {
-      width: 100%;
-      height: 8px;
-      background: #e2e8f0;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .score-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #d97706, #059669);
-      transition: width 0.25s ease;
-    }
-    .cross-promo {
-      max-width: 850px;
-      margin: 0 auto 30px;
-      background: #0c1018;
-      color: #f8fafc;
-      border-radius: 14px;
-      padding: 20px 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-    .cross-promo h3 { font-size: 16px; font-weight: 800; margin-bottom: 3px; }
-    .cross-promo p { font-size: 13px; color: #94a3b8; }
-    .cross-promo .cp-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .cross-promo a {
-      text-decoration: none;
+    .hub-badge.emerald { background: rgba(16, 185, 129, 0.12); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .hub-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .hub-card p { font-size: 14px; color: var(--muted); }
+    .hub-link { font-size: 13.5px; font-weight: 700; color: var(--gold-light); }
+    .hub-card.blog .hub-link { color: #6ee7b7; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0 36px;
+      text-align: center;
+      color: var(--muted);
       font-size: 13px;
-      font-weight: 700;
-      padding: 9px 15px;
-      border-radius: 9px;
     }
-    .cp-gold { background: #f59e0b; color: #080b10; }
-    .cp-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
-    @media print {
-      .cross-promo, .save-pill, .toolbar { display: none !important; }
+
+    @media (max-width: 920px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+      .cta-row, .metrics { justify-content: center; }
+      .pages-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .pages-grid, .hub-grid { grid-template-columns: 1fr; }
+      .nav-ghost { display: none; }
+      .unlock-panel { padding: 30px 18px; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <span>WorkliftHQ • Printable &amp; Interactive Weekly Planner (4 Pages)</span>
-    <div class="btns">
-      <button class="btn btn-ghost" onclick="resetAll()">Clear Inputs</button>
-      <button class="btn btn-gold" onclick="window.print()">Export / Save as PDF</button>
-    </div>
-  </div>
-
-  <!-- PAGE 1: COVER -->
-  <section class="page cover">
-    <div class="logo-row">
-      <svg width="38" height="38" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="#f59e0b" stroke-width="3"/>
-        <path d="M16 44L27 23L35 37L47 18" stroke="#f59e0b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="48" cy="18" r="4.5" fill="#10b981"/>
-      </svg>
-      <span>Worklift<span class="gold">HQ</span></span>
-    </div>
-
-    <div class="cover-main">
-      <div class="cover-badge">EDITION 2026 • PRINTABLE &amp; INTERACTIVE PDF</div>
-      <h1>The 15-Minute <span>Sunday Reset</span> &amp; Weekly Focus Planner</h1>
-      <p class="lead">Stop building fantasy schedules that collapse by Tuesday. Plan a calm, realistic week around your real deep-focus energy—with built-in habit tracking, AI prompts, and a Friday review scorecard.</p>
-      <div class="cover-grid">
-        <div class="cover-item"><strong>Page 02</strong>15-Min Sunday Reset &amp; Top 3 Wins</div>
-        <div class="cover-item"><strong>Page 03</strong>Mon–Sun Energy-Matched Planner</div>
-        <div class="cover-item"><strong>Page 04</strong>Habit Tracker &amp; Friday Scorecard</div>
-        <div class="cover-item"><strong>Bonus Inside</strong>Copy-Paste AI Scheduling Prompts</div>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="./index.html" aria-label="WorkliftHQ" onclick="return goViaDirectLink(event, './index.html')">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wlGrad" x1="10" y1="50" x2="54" y2="12" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#d97706"/>
+              <stop offset="55%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="url(#wlGrad)" stroke-width="2.5"/>
+          <path d="M16 44L27 23L35 37L47 18" stroke="url(#wlGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="4.2" fill="#10b981"/>
+        </svg>
+        <span class="logo-word">Worklift<span>HQ</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-ghost" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">AI Prompt Vault</a>
+        <a class="nav-ghost" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides</a>
+        <a class="nav-btn" href="#unlock">Get Free Planner</a>
       </div>
     </div>
+  </header>
 
-    <div class="cover-foot">
-      <span>© 2026 WorkliftHQ • Personal Use License</span>
-      <span>worklifthq.blogspot.com</span>
-    </div>
-  </section>
-
-  <!-- PAGE 2: SUNDAY RESET -->
-  <section class="page">
-    <div>
-      <header class="p-head">
-        <div>
-          <div class="p-tag">Page 02 • Step-by-Step Reset</div>
-          <h2>The 15-Minute Sunday Reset</h2>
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Tool #02 • Burnout-Free Weekly System</div>
+        <h1>The <span class="gold-grad">15-Minute Sunday Reset</span> &amp; Weekly Focus Planner</h1>
+        <p class="lead">
+          Stop building overpacked to-do lists that collapse by Tuesday. Plan your week interactively in 15 minutes using the <strong>80% Energy Rule</strong>, auto-saving checkboxes, habit scoring, and print-ready PDF export.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#unlock">Unlock the Interactive Planner ↓</a>
+          <a class="btn btn-outline" href="#inside">See What’s Inside</a>
         </div>
-        <div class="week-box">Week of: <input type="text" placeholder="Dec 21 – Dec 27"></div>
-      </header>
-
-      <div class="box gold" style="margin-bottom:16px;">
-        <h3>🏆 My Top 3 Weekly Wins (If only these 3 finish, the week is a success)</h3>
-        <div class="prio-list">
-          <div class="prio-row"><span class="prio-num">1</span><input type="text" placeholder="Biggest high-impact outcome #1..."></div>
-          <div class="prio-row"><span class="prio-num">2</span><input type="text" placeholder="Biggest high-impact outcome #2..."></div>
-          <div class="prio-row"><span class="prio-num">3</span><input type="text" placeholder="Biggest high-impact outcome #3..."></div>
+        <div class="metrics">
+          <div class="metric"><strong>4 Pages</strong><span>Interactive + printable</span></div>
+          <div class="metric"><strong>Auto-Save</strong><span>Saves locally in browser</span></div>
+          <div class="metric"><strong>AI Prompt</strong><span>Built-in reset workflow</span></div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="box">
-          <h3>🧠 4-Minute Unfiltered Brain Dump</h3>
-          <textarea rows="12" placeholder="Write down every lingering task, deadline, study chapter, message, and errand..."></textarea>
+      <aside class="preview-card">
+        <div class="preview-top">
+          <span>WORKLIFTHQ TOOL #02</span>
+          <span class="tag">FREE</span>
         </div>
-        <div style="display:grid; gap:14px;">
-          <div class="box">
-            <h3>⚡ Real Focus Capacity</h3>
-            <div style="font-size:13px; color:#334155; display:grid; gap:8px;">
-              <div>Realistic deep-focus hours/day: <input type="text" style="border:none;border-bottom:1px dashed #64748b;width:70px;font-family:inherit;outline:none;" placeholder="2.5 hrs"></div>
-              <div>Peak energy window: <input type="text" style="border:none;border-bottom:1px dashed #64748b;width:120px;font-family:inherit;outline:none;" placeholder="Morning"></div>
-              <div>Buffer reserved for surprises: <strong>20% daily</strong></div>
-            </div>
+        <h3>Weekly Reset System</h3>
+        <p>Built for professionals, students, and solo creators who want calm focus.</p>
+        <div class="feature-list">
+          <div class="feature-row">✅ 15-Minute Brain Dump &amp; Priority Triage</div>
+          <div class="feature-row">🎯 Top 3 Weekly Outcomes + Energy Rule</div>
+          <div class="feature-row">📅 Mon–Sun Focus Blocks (No Overloading)</div>
+          <div class="feature-row">📊 Live Weekly Habit Score + Print to PDF</div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="inside">
+      <div class="sec-head">
+        <h2>What’s Inside Your 4-Page System</h2>
+        <p>Works directly in your browser or exports as a crisp A4 PDF:</p>
+      </div>
+      <div class="pages-grid">
+        <div class="page-tile">
+          <div class="page-num">PAGE 01</div>
+          <h3>Brain Dump &amp; Clear</h3>
+          <p>Capture every open loop, rank what actually matters, and cut low-impact noise fast.</p>
+        </div>
+        <div class="page-tile">
+          <div class="page-num">PAGE 02</div>
+          <h3>Top 3 Weekly Wins</h3>
+          <p>Lock in three non-negotiable outcomes plus one realistic milestone for each.</p>
+        </div>
+        <div class="page-tile">
+          <div class="page-num">PAGE 03</div>
+          <h3>Mon–Sun Focus Grid</h3>
+          <p>Daily deep-work slots designed around the 80% Energy Cap so buffers prevent burnout.</p>
+        </div>
+        <div class="page-tile">
+          <div class="page-num">PAGE 04</div>
+          <h3>Habit Score &amp; Review</h3>
+          <p>Live checkbox tracker that calculates your weekly consistency percentage automatically.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="unlock-panel" id="unlock">
+      <h2>Unlock the Interactive Planner</h2>
+      <p>Click below to open the full 4-page 15-Minute Sunday Reset Planner with automatic browser saving and one-click PDF export.</p>
+      <a id="unlockBtn" class="btn btn-gold" href="https://uplcm.com/4/12518301" target="_blank" rel="noopener noreferrer" onclick="startUnlock()">
+        Open Free Weekly Planner →
+      </a>
+
+      <div id="progressArea" class="progress-area">
+        <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+        <div id="statusText" class="status-text">Preparing your planner...</div>
+      </div>
+
+      <div id="unlockedBox" class="unlocked-box">
+        <h3>Your planner is ready!</h3>
+        <a class="btn btn-emerald" href="./weekly-planner.html">Launch Interactive Planner →</a>
+        <div id="redirectNote" class="redirect-note"></div>
+        <button id="cancelAutoBtn" class="cancel-auto" type="button" onclick="cancelAutoRedirect()">Stay on this page</button>
+      </div>
+    </section>
+
+    <section class="hub-section" id="more">
+      <div class="sec-head">
+        <h2>Explore More Free Tools &amp; Guides</h2>
+        <p>Pair your weekly reset with proven AI prompt frameworks and full tutorials:</p>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
+          <div>
+            <span class="hub-badge">TOOL #01 • PROMPT VAULT</span>
+            <h3>The 20-Prompt AI Vault</h3>
+            <p>Copy-paste expert prompts built on CRAFT, RISEN, CO-STAR, Chain-of-Thought, and Few-Shot frameworks with search and PDF export.</p>
           </div>
-          <div class="box dark">
-            <h3>🚫 Not This Week (Intentionally Deferred)</h3>
-            <textarea rows="7" placeholder="List lower-value tasks you are choosing to delay or drop so you protect focus..."></textarea>
+          <span class="hub-link">Explore Prompt Vault →</span>
+        </a>
+        <a class="hub-card blog" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
+          <div>
+            <span class="hub-badge emerald">EDITORIAL GUIDES</span>
+            <h3>Read WorkliftHQ Full Guides</h3>
+            <p>Practical deep dives on ATS resumes, AI workflows, studying 200-page PDFs with free tools, and weekly planning without burnout.</p>
           </div>
-        </div>
+          <span class="hub-link">Visit WorkliftHQ Blog ↗</span>
+        </a>
       </div>
+    </section>
+  </main>
 
-      <div class="prompt-strip">
-        <strong>AI Sunday Scheduler Prompt (Copy into ChatGPT / Gemini / Claude):</strong><br>
-        "Act as a pragmatic executive coach. Here is my brain dump: [paste]. Top 3 wins: [paste]. Realistic deep-focus hours/day: [X]. Peak window: [morning/afternoon]. Build a Mon–Fri schedule with ONE heavy task per day, a 20% buffer, and a list of tasks to defer. Output as a clean table."
-      </div>
-    </div>
-
-    <footer class="p-foot"><span>WorkliftHQ • Sunday Reset Planner</span><span>Page 2 of 4</span></footer>
-  </section>
-
-  <!-- PAGE 3: WEEKLY PLANNER -->
-  <section class="page">
-    <div>
-      <header class="p-head">
-        <div>
-          <div class="p-tag">Page 03 • Execution Board</div>
-          <h2>Monday – Sunday Focus Planner</h2>
-        </div>
-        <div class="week-box">Theme: <input type="text" placeholder="e.g. Ship & Publish"></div>
-      </header>
-
-      <div class="days" id="daysContainer"></div>
-
-      <div class="box" style="margin-top:8px;">
-        <h3>📌 Quick Notes &amp; Next-Week Parking Lot</h3>
-        <textarea rows="4" placeholder="Capture mid-week ideas here instead of interrupting your focus block..."></textarea>
-      </div>
-    </div>
-
-    <footer class="p-foot"><span>WorkliftHQ • Sunday Reset Planner</span><span>Page 3 of 4</span></footer>
-  </section>
-
-  <!-- PAGE 4: HABIT TRACKER & FRIDAY REVIEW -->
-  <section class="page">
-    <div>
-      <header class="p-head">
-        <div>
-          <div class="p-tag">Page 04 • Consistency &amp; Reflection</div>
-          <h2>Weekly Habit Tracker &amp; Review</h2>
-        </div>
-        <div class="week-box">Goal: <strong>80% Done</strong></div>
-      </header>
-
-      <div class="score-banner">
-        <strong>Weekly Habit Completion Score (auto-calculated):</strong>
-        <span class="score-num" id="scoreText">0 / 42 (0%)</span>
-      </div>
-
-      <table class="habits">
-        <thead>
-          <tr>
-            <th style="text-align:left;padding-left:10px;">Core Habit</th>
-            <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
-          </tr>
-        </thead>
-        <tbody id="habitRows"></tbody>
-      </table>
-
-      <div class="grid-2">
-        <div class="box gold">
-          <h3>✅ Biggest Win This Week</h3>
-          <textarea rows="5" placeholder="What went well that I should repeat next week?"></textarea>
-        </div>
-        <div class="box">
-          <h3>🔧 Single Bottleneck to Fix</h3>
-          <textarea rows="5" placeholder="Where did energy or focus leak—and what one tweak fixes it?"></textarea>
-        </div>
-      </div>
-
-      <div class="box" style="margin-bottom:14px;">
-        <h3>📝 One Adjustment for Next Sunday Reset</h3>
-        <textarea rows="3" placeholder="e.g., Protect 8:30–10:30 AM with phone in another room..."></textarea>
-      </div>
-
-      <div class="prompt-strip">
-        <strong>AI Mid-Week Recovery Prompt:</strong><br>
-        "Here is what remains unfinished from my weekly plan: [paste]. I have [X] focus hours left before Friday. Protect my top 2 priorities, trim anything optional, and give me a calm revised plan."
-      </div>
-    </div>
-
-    <footer class="p-foot"><span>© 2026 WorkliftHQ • Personal Use Only</span><span>Page 4 of 4</span></footer>
-  </section>
-
-  <div class="cross-promo">
-    <div>
-      <h3>Want More Practical AI Workflows?</h3>
-      <p>Pair this weekly planner with 20 structured AI prompts and step-by-step career guides.</p>
-    </div>
-    <div class="cp-btns">
-      <a class="cp-gold" href="./prompts.html">Open 20-Prompt Vault →</a>
-      <a class="cp-green" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Read WorkliftHQ Blog ↗</a>
-    </div>
-  </div>
+  <footer>
+    <div class="container">© 2026 WorkliftHQ • Practical AI Workflows, Career Guides &amp; Productivity Systems</div>
+  </footer>
 
   <script>
-    const days = [
-      ["Monday", "DEEP BLOCK #1"],
-      ["Tuesday", "DEEP BLOCK #2"],
-      ["Wednesday", "DEEP BLOCK #3"],
-      ["Thursday", "DEEP BLOCK #4"],
-      ["Friday", "REVIEW & SHIP"],
-      ["Saturday", "LIGHT / LEARN"],
-      ["Sunday", "15-MIN RESET"]
-    ];
-    const dc = document.getElementById("daysContainer");
-    days.forEach(([name, tag]) => {
-      const div = document.createElement("div");
-      div.className = "day";
-      div.innerHTML = `<div class="day-head"><strong>${name}</strong><span>${tag}</span></div>` +
-        Array(4).fill(0).map((_, i) =>
-          `<div class="task"><input type="checkbox"><input type="text" placeholder="${i === 0 ? '★ Top priority task...' : 'Supporting task...'}"></div>`
-        ).join("");
-      dc.appendChild(div);
-    });
-    const extra = document.createElement("div");
-    extra.className = "day";
-    extra.style.background = "#fffbeb";
-    extra.style.borderColor = "#fcd34d";
-    extra.innerHTML = `<div class="day-head"><strong>Energy Rule</strong><span>80% CAP</span></div>
-      <div style="font-size:12.5px;color:#334155;line-height:1.6;">
-        • One heavy task per day first.<br>
-        • Batch email &amp; messages once.<br>
-        • 20% buffer beats burnout.<br>
-        • Hitting 75–80% = strong week.
-      </div>`;
-    dc.appendChild(extra);
+    const UNLOCK_KEY = "wlhq_planner_unlock_v1";
+    const CLICK_TIME_KEY = "wlhq_planner_click_v1";
+    const WAIT_MS = 4000;
+    let countdownTimer = null;
+    let redirectTimer = null;
+    let autoRedirectCancelled = false;
 
-    const habits = [
-      "90-min deep work / study block",
-      "No social feeds first 30 min",
-      "20+ min walk or exercise",
-      "Read / learn 15 pages",
-      "Hit daily water & sleep target",
-      "5-min evening next-day prep"
-    ];
-    const hr = document.getElementById("habitRows");
-    habits.forEach(h => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td class="h-name"><input type="text" value="${h}"></td>` +
-        Array(7).fill(0).map(() => `<td><input type="checkbox" class="h-check"></td>`).join("");
-      hr.appendChild(tr);
-    });
-
-    function updateScore() {
-      const boxes = document.querySelectorAll(".h-check");
-      const checked = Array.from(boxes).filter(b => b.checked).length;
-      const pct = Math.round((checked / boxes.length) * 100);
-      document.getElementById("scoreText").innerText = `${checked} / ${boxes.length} (${pct}%)`;
+    function safeSet(k, v) {
+      try { sessionStorage.setItem(k, v); } catch (e) {}
     }
-    document.addEventListener("change", e => { if (e.target.classList.contains("h-check")) updateScore(); });
-
-    function resetAll() {
-      document.querySelectorAll("input[type='text'], textarea").forEach(el => {
-        if (!el.closest(".h-name")) el.value = "";
-      });
-      document.querySelectorAll("input[type='checkbox']").forEach(el => el.checked = false);
-      updateScore();
+    function safeGet(k) {
+      try { return sessionStorage.getItem(k); } catch (e) { return null; }
     }
 
-    const STORAGE_KEY = "wlhq_weekly_planner_v1";
-    let clearConfirmPending = false;
-    let clearConfirmTimer = null;
-
-    function collectPlannerState() {
-      const inputs = Array.from(document.querySelectorAll("input[type='text'], textarea"));
-      const checks = Array.from(document.querySelectorAll("input[type='checkbox']"));
-      return {
-        fields: inputs.map(el => el.value),
-        checks: checks.map(el => el.checked)
-      };
+    function startUnlock() {
+      safeSet(UNLOCK_KEY, "pending");
+      safeSet(CLICK_TIME_KEY, String(Date.now()));
+      runProgress();
     }
 
-    function savePlannerState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(collectPlannerState()));
-        const pill = document.getElementById("saveStatus");
-        if (pill) {
-          pill.innerText = "Saved ✓";
-          clearTimeout(window.__wlSaveToast);
-          window.__wlSaveToast = setTimeout(() => { pill.innerText = "Auto-Saved Locally"; }, 1200);
-        }
-      } catch (e) {}
-    }
+    function showUnlocked(autoGo) {
+      safeSet(UNLOCK_KEY, "done");
+      document.getElementById("progressArea").style.display = "none";
+      document.getElementById("unlockBtn").style.display = "none";
+      document.getElementById("unlockedBox").style.display = "block";
 
-    function loadPlannerState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return;
-        const data = JSON.parse(raw);
-        if (Array.isArray(data.fields)) {
-          document.querySelectorAll("input[type='text'], textarea").forEach((el, i) => {
-            if (typeof data.fields[i] === "string") el.value = data.fields[i];
-          });
-        }
-        if (Array.isArray(data.checks)) {
-          document.querySelectorAll("input[type='checkbox']").forEach((el, i) => {
-            if (typeof data.checks[i] === "boolean") el.checked = data.checks[i];
-          });
-        }
-        const pill = document.getElementById("saveStatus");
-        if (pill) pill.innerText = "Auto-Saved Locally";
-      } catch (e) {}
-      updateScore();
-    }
-
-    function confirmReset() {
-      const btn = document.getElementById("clearBtn");
-      if (!clearConfirmPending) {
-        clearConfirmPending = true;
-        btn.innerText = "Click Again to Clear";
-        btn.style.background = "#dc2626";
-        clearConfirmTimer = setTimeout(() => {
-          clearConfirmPending = false;
-          btn.innerText = "Clear Inputs";
-          btn.style.background = "";
-        }, 3500);
-        return;
+      if (autoGo && !autoRedirectCancelled) {
+        let sec = 3;
+        const note = document.getElementById("redirectNote");
+        note.innerText = "Redirecting automatically in " + sec + "s...";
+        if (redirectTimer) clearInterval(redirectTimer);
+        redirectTimer = setInterval(() => {
+          if (autoRedirectCancelled) { clearInterval(redirectTimer); return; }
+          sec--;
+          if (sec > 0) {
+            note.innerText = "Redirecting automatically in " + sec + "s...";
+          } else {
+            clearInterval(redirectTimer);
+            window.location.href = "./weekly-planner.html";
+          }
+        }, 1000);
+      } else {
+        document.getElementById("redirectNote").innerText = "Click the green button above to launch your planner.";
+        document.getElementById("cancelAutoBtn").style.display = "none";
       }
-      clearTimeout(clearConfirmTimer);
-      clearConfirmPending = false;
-      btn.innerText = "Clear Inputs";
-      btn.style.background = "";
-      resetAll();
-      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-      const pill = document.getElementById("saveStatus");
-      if (pill) pill.innerText = "Cleared ✓";
     }
 
-    document.addEventListener("input", e => {
-      if (e.target.matches("input[type='text'], textarea")) savePlannerState();
-    });
-    document.addEventListener("change", e => {
-      if (e.target.matches("input[type='checkbox']")) savePlannerState();
-    });
-    loadPlannerState();
+    function cancelAutoRedirect() {
+      autoRedirectCancelled = true;
+      if (redirectTimer) clearInterval(redirectTimer);
+      document.getElementById("redirectNote").innerText = "Auto-redirect canceled. Click the button anytime.";
+      document.getElementById("cancelAutoBtn").style.display = "none";
+    }
+
+    function runProgress() {
+      const progress = document.getElementById("progressArea");
+      const fill = document.getElementById("barFill");
+      const status = document.getElementById("statusText");
+      progress.style.display = "block";
+
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const clickedAt = Number(safeGet(CLICK_TIME_KEY) || Date.now());
+        const elapsed = Date.now() - clickedAt;
+        fill.style.width = Math.min(100, (elapsed / WAIT_MS) * 100) + "%";
+        if (elapsed >= WAIT_MS) {
+          clearInterval(countdownTimer);
+          showUnlocked(!document.hidden);
+        } else {
+          status.innerText = "Preparing your planner... " + Math.ceil((WAIT_MS - elapsed) / 1000) + "s";
+        }
+      }, 250);
+    }
+
+    function checkState() {
+      const state = safeGet(UNLOCK_KEY);
+      const clickedAt = Number(safeGet(CLICK_TIME_KEY) || 0);
+      if (state === "done") {
+        showUnlocked(false);
+      } else if (state === "pending" && clickedAt > 0) {
+        if (Date.now() - clickedAt >= WAIT_MS) showUnlocked(true);
+        else runProgress();
+      }
+    }
+
+    window.addEventListener("load", checkState);
+    window.addEventListener("focus", checkState);
+    window.addEventListener("pageshow", checkState);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkState(); });
+
+    const DIRECT_LINK = "https://uplcm.com/4/12518301";
+    function goViaDirectLink(event, targetUrl) {
+      if (event) event.preventDefault();
+      try { window.open(DIRECT_LINK, "_blank", "noopener,noreferrer"); } catch (e) {}
+      setTimeout(() => { window.location.href = targetUrl; }, 120);
+      return false;
+    }
   </script>
 </body>
 </html>

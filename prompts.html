@@ -182,7 +182,7 @@
         <span>Worklift<span class="gold">HQ</span></span>
       </a>
       <div class="actions">
-        <a class="btn-top btn-nav-extra" href="./planner.html">Weekly Planner</a>
+        <a class="btn-top btn-nav-extra" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
         <a class="btn-top btn-nav-extra" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
         <a class="btn-top" href="./index.html">Home</a>
         <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
@@ -211,7 +211,7 @@
     <section class="grid" id="promptsGrid"></section>
 
     <section class="wl-cross-hub" aria-label="More WorkliftHQ resources">
-      <a class="wl-cross-card" href="./planner.html">
+      <a class="wl-cross-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
         <div>
           <span class="wl-cross-tag">NEW TOOL</span>
           <h3>15-Minute Sunday Reset Planner</h3>
@@ -434,6 +434,14 @@
 
     searchInput.addEventListener("input", render);
     render();
+
+    const DIRECT_LINK = "https://uplcm.com/4/12518301";
+    function goViaDirectLink(event, targetUrl) {
+      if (event) event.preventDefault();
+      try { window.open(DIRECT_LINK, "_blank", "noopener,noreferrer"); } catch (e) {}
+      setTimeout(() => { window.location.href = targetUrl; }, 120);
+      return false;
+    }
   </script>
 </body>
 </html>

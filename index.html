@@ -471,7 +471,7 @@
         <p>Keep upgrading your weekly focus, career workflow, and AI systems:</p>
       </div>
       <div class="hub-grid">
-        <a class="hub-card" href="./planner.html">
+        <a class="hub-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
           <div>
             <span class="hub-badge">NEW • INTERACTIVE TOOL</span>
             <h3>15-Minute Sunday Reset Planner</h3>
@@ -610,6 +610,14 @@
     window.addEventListener("focus", checkState);
     window.addEventListener("pageshow", checkState);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) checkState(); });
+
+    const DIRECT_LINK = "https://uplcm.com/4/12518301";
+    function goViaDirectLink(event, targetUrl) {
+      if (event) event.preventDefault();
+      try { window.open(DIRECT_LINK, "_blank", "noopener,noreferrer"); } catch (e) {}
+      setTimeout(() => { window.location.href = targetUrl; }, 120);
+      return false;
+    }
   </script>
 </body>
 </html>
