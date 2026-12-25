@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkliftHQ | Free 2027 AI Agent &amp; Tool Switcher</title>
+  <meta name="description" content="Match your exact daily task to the best free or paid AI model and agent from December 2026 (GPT-6.3 Astra, Gemini 4, Claude 5.6, LayerPx, Freebuff & more). Zero signup.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1018' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M16 44L28 22L36 36L48 18' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='18' r='4.5' fill='%2310b981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #111724;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(245, 158, 11, 0.35);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.12);
+      --emerald: #10b981;
+      --emerald-dark: #047857;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --subtle: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(ellipse at 18% 0%, rgba(245, 158, 11, 0.11), transparent 45%),
+        radial-gradient(ellipse at 85% 15%, rgba(16, 185, 129, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 22px; }
+
+    header.nav {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(8, 11, 16, 0.82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 12px; }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; letter-spacing: -0.4px; }
+    .logo-svg { width: 36px; height: 36px; display: block; }
+    .logo-word span { color: var(--gold-light); }
+    .nav-links { display: flex; align-items: center; gap: 10px; }
+    .nav-ghost { font-size: 13.5px; font-weight: 600; color: var(--subtle); padding: 8px 12px; border-radius: 9px; transition: 0.2s; }
+    .nav-ghost:hover { color: #fff; background: rgba(255,255,255,0.06); }
+    .nav-btn { background: var(--gold-soft); border: 1px solid var(--border-gold); color: var(--gold-light); padding: 8px 18px; border-radius: 10px; font-weight: 700; font-size: 13.5px; transition: 0.2s; }
+    .nav-btn:hover { background: var(--gold); color: #080b10; }
+
+    .hero { padding: 68px 0 48px; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: var(--gold-soft); border: 1px solid var(--border-gold); color: var(--gold-light); font-size: 12.5px; font-weight: 700; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(32px, 4.6vw, 49px); line-height: 1.12; font-weight: 900; letter-spacing: -1.1px; margin-bottom: 16px; }
+    .gold-grad { background: linear-gradient(135deg, #fde68a 0%, #f59e0b 65%, #d97706 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p.lead { font-size: 17px; color: var(--subtle); max-width: 570px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 26px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; border: none; transition: transform 0.16s ease, box-shadow 0.2s ease; font-family: inherit; }
+    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #080b10; box-shadow: 0 10px 28px rgba(245, 158, 11, 0.28); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(245, 158, 11, 0.38); }
+    .btn-emerald { background: linear-gradient(135deg, #10b981, var(--emerald-dark)); color: #fff; box-shadow: 0 10px 28px rgba(16, 185, 129, 0.28); }
+    .btn-outline { background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--border-gold); color: var(--gold-light); }
+
+    .metrics { display: flex; flex-wrap: wrap; gap: 28px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .metric strong { display: block; font-size: 20px; font-weight: 900; color: #fff; }
+    .metric span { font-size: 12.5px; color: var(--muted); }
+
+    .preview-card { background: linear-gradient(160deg, #131b2b 0%, #0b101b 100%); border: 1px solid var(--border-gold); border-radius: 22px; padding: 26px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .preview-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: 0.6px; }
+    .preview-top .tag { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; padding: 3px 10px; border-radius: 999px; }
+    .preview-card h3 { font-size: 20px; font-weight: 900; margin-bottom: 6px; }
+    .preview-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .feature-list { display: grid; gap: 9px; }
+    .feature-row { background: rgba(255,255,255,0.03); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 13px; color: var(--subtle); }
+
+    .unlock-panel { margin: 26px 0 46px; padding: 40px 28px; border-radius: 24px; background: linear-gradient(155deg, rgba(245,158,11,0.10), rgba(16,185,129,0.07) 60%, var(--surface)); border: 1px solid var(--border-gold); text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+    .unlock-panel h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 900; margin-bottom: 10px; }
+    .unlock-panel > p { color: var(--subtle); max-width: 580px; margin: 0 auto 24px; font-size: 15px; }
+
+    .progress-area { display: none; max-width: 420px; margin: 18px auto 0; }
+    .bar-bg { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 8px; }
+    .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--gold), var(--emerald)); transition: width 0.2s linear; }
+    .status-text { font-size: 13px; color: var(--subtle); font-weight: 600; }
+
+    .unlocked-box { display: none; margin-top: 20px; padding: 22px; border-radius: 16px; background: rgba(16,185,129,0.10); border: 1px solid rgba(16,185,129,0.35); }
+    .unlocked-box h3 { color: #6ee7b7; font-size: 18px; margin-bottom: 12px; }
+    .redirect-note { font-size: 13px; color: #a7f3d0; margin-top: 10px; }
+    .cancel-auto { background: none; border: none; color: var(--subtle); text-decoration: underline; font-family: inherit; font-size: 12.5px; cursor: pointer; margin-top: 6px; }
+
+    .sec-head { text-align: center; margin-bottom: 18px; }
+    .sec-head h2 { font-size: clamp(23px, 3vw, 30px); font-weight: 900; letter-spacing: -0.5px; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 14.5px; }
+
+    .hub-section { margin: 16px 0 44px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .hub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .hub-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
+    .hub-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold); margin-bottom: 8px; }
+    .hub-badge.emerald { background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .hub-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 5px; }
+    .hub-card p { font-size: 13.5px; color: var(--muted); }
+    .hub-link { font-size: 13.5px; font-weight: 700; color: var(--gold-light); }
+    .hub-card.blog .hub-link { color: #6ee7b7; }
+
+    footer { border-top: 1px solid var(--border); padding: 26px 0 36px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) { .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; } .hero p.lead { margin-left: auto; margin-right: auto; } .cta-row, .metrics { justify-content: center; } .hub-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .nav-ghost { display: none; } .unlock-panel { padding: 30px 18px; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="./index.html" aria-label="WorkliftHQ" onclick="return goViaDirectLink(event, './index.html')">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="wlGrad" x1="10" y1="50" x2="54" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d97706"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="url(#wlGrad)" stroke-width="2.5"/>
+          <path d="M16 44L27 23L35 37L47 18" stroke="url(#wlGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="4.2" fill="#10b981"/>
+        </svg>
+        <span class="logo-word">Worklift<span>HQ</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-ghost" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">Prompt Vault</a>
+        <a class="nav-ghost" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
+        <a class="nav-ghost" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides</a>
+        <a class="nav-btn" href="#unlock">Open Switcher</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Tool #03 • Updated December 2026</div>
+        <h1>The <span class="gold-grad">2027 AI Agent</span> &amp; Tool Switcher</h1>
+        <p class="lead">
+          Stop guessing between <strong>GPT-6.3 Astra, Gemini 4 Live, Claude Sonnet 5.6, LayerPx, and Freebuff</strong>. Filter by your exact task or <strong>$0 free tier</strong>, get the right tool in 5 seconds, and copy 10 ready-to-use agent prompts.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#unlock">Unlock Interactive Tool Switcher ↓</a>
+          <a class="btn btn-outline" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Read Full 2027 Guide ↗</a>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong>10 Tools</strong><span>Dec 2026 verified launches</span></div>
+          <div class="metric"><strong>Free Filter</strong><span>$0 options highlighted</span></div>
+          <div class="metric"><strong>10 Prompts</strong><span>Copy-paste workflows</span></div>
+        </div>
+      </div>
+
+      <aside class="preview-card">
+        <div class="preview-top"><span>WORKLIFTHQ TOOL #03</span><span class="tag">FREE</span></div>
+        <h3>Stop Overpaying for AI</h3>
+        <p>Find the right tool per task in seconds instead of stacking $60/mo in subscriptions.</p>
+        <div class="feature-list">
+          <div class="feature-row">✍️ Writing &amp; Resumes → Claude Sonnet 5.6 (Free)</div>
+          <div class="feature-row">📚 200-Page PDFs → Gemini Notebook (Free)</div>
+          <div class="feature-row">🎙️ Voice &amp; Live Calls → Gemini 4 Live / Quick Write</div>
+          <div class="feature-row">🤖 Planning &amp; Agents → LayerPx / Claude Duet / Dots</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="unlock-panel" id="unlock">
+      <h2>Unlock the 2027 AI Tool Switcher</h2>
+      <p>Click below to open the interactive switcher with instant task filtering, a $0 Free Only toggle, honest trade-offs, and 10 ready-to-copy workflow prompts.</p>
+      <a id="unlockBtn" class="btn btn-gold" href="https://uplcm.com/4/12518301" target="_blank" rel="noopener noreferrer" onclick="startUnlock()">
+        Open Free AI Switcher →
+      </a>
+
+      <div id="progressArea" class="progress-area">
+        <div class="bar-bg"><div id="barFill" class="bar-fill"></div></div>
+        <div id="statusText" class="status-text">Preparing your switcher...</div>
+      </div>
+
+      <div id="unlockedBox" class="unlocked-box">
+        <h3>Your 2027 AI Switcher is ready!</h3>
+        <a class="btn btn-emerald" href="./ai-toolkit.html">Launch AI Tool Switcher →</a>
+        <div id="redirectNote" class="redirect-note"></div>
+        <button id="cancelAutoBtn" class="cancel-auto" type="button" onclick="cancelAutoRedirect()">Stay on this page</button>
+      </div>
+    </section>
+
+    <section class="hub-section">
+      <div class="sec-head">
+        <h2>Explore More Free WorkliftHQ Tools &amp; Guides</h2>
+        <p>Pair the right AI tool with proven prompts and weekly planning:</p>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
+          <div><span class="hub-badge">TOOL #01</span><h3>20-Prompt AI Vault</h3><p>Structured prompts built on CRAFT, RISEN, CO-STAR, CoT, and Few-Shot with search and PDF export.</p></div>
+          <span class="hub-link">Open Prompt Vault →</span>
+        </a>
+        <a class="hub-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
+          <div><span class="hub-badge">TOOL #02</span><h3>15-Min Sunday Reset Planner</h3><p>Interactive 4-page weekly planner with local auto-save, habit scoring, and PDF export.</p></div>
+          <span class="hub-link">Open Weekly Planner →</span>
+        </a>
+        <a class="hub-card blog" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
+          <div><span class="hub-badge emerald">EDITORIAL BLOG</span><h3>Read Full Guides (Free)</h3><p>Deep, source-backed articles on AI comparisons, ATS resumes, LinkedIn, Gmail filters, and learning.</p></div>
+          <span class="hub-link">Visit WorkliftHQ Blog ↗</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© 2026 WorkliftHQ • Practical AI Workflows, Career Guides &amp; Productivity Systems</div></footer>
+
+  <script>
+    const DIRECT_LINK = "https://uplcm.com/4/12518301";
+    const UNLOCK_KEY = "wlhq_aistack_unlock_v1";
+    const CLICK_TIME_KEY = "wlhq_aistack_click_v1";
+    const WAIT_MS = 4000;
+    let countdownTimer = null, redirectTimer = null, autoRedirectCancelled = false;
+
+    function goViaDirectLink(event, targetUrl) {
+      if (event) event.preventDefault();
+      try { window.open(DIRECT_LINK, "_blank", "noopener,noreferrer"); } catch (e) {}
+      setTimeout(() => { window.location.href = targetUrl; }, 120);
+      return false;
+    }
+    function safeSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+    function safeGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+
+    function startUnlock() {
+      safeSet(UNLOCK_KEY, "pending");
+      safeSet(CLICK_TIME_KEY, String(Date.now()));
+      runProgress();
+    }
+    function showUnlocked(autoGo) {
+      safeSet(UNLOCK_KEY, "done");
+      document.getElementById("progressArea").style.display = "none";
+      document.getElementById("unlockBtn").style.display = "none";
+      document.getElementById("unlockedBox").style.display = "block";
+      if (autoGo && !autoRedirectCancelled) {
+        let sec = 3;
+        const note = document.getElementById("redirectNote");
+        note.innerText = "Redirecting automatically in " + sec + "s...";
+        if (redirectTimer) clearInterval(redirectTimer);
+        redirectTimer = setInterval(() => {
+          if (autoRedirectCancelled) { clearInterval(redirectTimer); return; }
+          sec--;
+          if (sec > 0) note.innerText = "Redirecting automatically in " + sec + "s...";
+          else { clearInterval(redirectTimer); window.location.href = "./ai-toolkit.html"; }
+        }, 1000);
+      } else {
+        document.getElementById("redirectNote").innerText = "Click the green button above to launch the switcher.";
+        document.getElementById("cancelAutoBtn").style.display = "none";
+      }
+    }
+    function cancelAutoRedirect() {
+      autoRedirectCancelled = true;
+      if (redirectTimer) clearInterval(redirectTimer);
+      document.getElementById("redirectNote").innerText = "Auto-redirect canceled. Click the button anytime.";
+      document.getElementById("cancelAutoBtn").style.display = "none";
+    }
+    function runProgress() {
+      const progress = document.getElementById("progressArea"), fill = document.getElementById("barFill"), status = document.getElementById("statusText");
+      progress.style.display = "block";
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const elapsed = Date.now() - Number(safeGet(CLICK_TIME_KEY) || Date.now());
+        fill.style.width = Math.min(100, (elapsed / WAIT_MS) * 100) + "%";
+        if (elapsed >= WAIT_MS) { clearInterval(countdownTimer); showUnlocked(!document.hidden); }
+        else status.innerText = "Preparing your switcher... " + Math.ceil((WAIT_MS - elapsed) / 1000) + "s";
+      }, 250);
+    }
+    function checkState() {
+      const state = safeGet(UNLOCK_KEY), clickedAt = Number(safeGet(CLICK_TIME_KEY) || 0);
+      if (state === "done") showUnlocked(false);
+      else if (state === "pending" && clickedAt > 0) {
+        if (Date.now() - clickedAt >= WAIT_MS) showUnlocked(true); else runProgress();
+      }
+    }
+    window.addEventListener("load", checkState);
+    window.addEventListener("focus", checkState);
+    window.addEventListener("pageshow", checkState);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkState(); });
+  </script>
+</body>
+</html>

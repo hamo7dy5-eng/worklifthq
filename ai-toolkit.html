@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WorkliftHQ | 2027 AI Agent &amp; Tool Switcher (Interactive)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fde68a'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230c1018' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M16 44L28 22L36 36L48 18' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='48' cy='18' r='4.5' fill='%2310b981'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #080b10; --surface: #111724; --border: rgba(255,255,255,0.08); --border-gold: rgba(245,158,11,0.35); --gold: #f59e0b; --gold-light: #fbbf24; --gold-soft: rgba(245,158,11,0.12); --emerald: #10b981; --text: #f9fafb; --muted: #9ca3af; --subtle: #d1d5db; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Inter", system-ui, sans-serif; background: radial-gradient(ellipse at 15% 0%, rgba(245,158,11,0.09), transparent 40%), var(--bg); color: var(--text); line-height: 1.65; padding-bottom: 60px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: rgba(8,11,16,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 900; font-size: 19px; color: #fff; text-decoration: none; }
+    .brand span.gold { color: var(--gold-light); }
+    .logo-svg { width: 32px; height: 32px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-top { font-family: inherit; font-size: 13px; font-weight: 700; padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #f3f4f6; cursor: pointer; text-decoration: none; }
+    .btn-print { background: linear-gradient(135deg, var(--gold-light), #d97706); color: #080b10; border: none; }
+    .hero { padding: 36px 0 22px; text-align: center; }
+    .hero .tag { display: inline-block; background: var(--gold-soft); border: 1px solid var(--border-gold); color: var(--gold-light); font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(26px, 4vw, 38px); font-weight: 900; letter-spacing: -0.7px; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; font-size: 15px; }
+    .controls { margin: 20px 0 24px; display: flex; flex-direction: column; gap: 12px; }
+    .control-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .search-input { flex: 1; min-width: 220px; padding: 12px 15px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: #fff; font-family: inherit; font-size: 14.5px; outline: none; }
+    .search-input:focus { border-color: var(--gold); }
+    .free-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 11px; border: 1px solid rgba(16,185,129,0.35); background: rgba(16,185,129,0.10); color: #6ee7b7; font-size: 13.5px; font-weight: 700; cursor: pointer; user-select: none; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { font-family: inherit; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--subtle); cursor: pointer; }
+    .filter-btn.active { background: var(--gold); color: #080b10; border-color: var(--gold); font-weight: 700; }
+    .tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+    .badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold); }
+    .badge.free { background: rgba(16,185,129,0.14); color: #6ee7b7; border-color: rgba(16,185,129,0.4); }
+    .badge.paid { background: rgba(148,163,184,0.14); color: #cbd5e1; border-color: rgba(148,163,184,0.3); }
+    .card h2 { font-size: 18px; font-weight: 800; }
+    .card .desc { font-size: 14px; color: var(--subtle); }
+    .prompt-box { background: #0a0f18; border: 1px solid rgba(255,255,255,0.07); border-radius: 10px; padding: 12px 14px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px; color: #e2e8f0; line-height: 1.5; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 6px; }
+    .best-for { font-size: 12.5px; color: var(--muted); }
+    .copy-btn { font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border-gold); background: var(--gold-soft); color: var(--gold-light); cursor: pointer; }
+    .copy-btn.copied { background: var(--emerald); color: #080b10; border-color: var(--emerald); }
+    .wl-cross-hub { margin-top: 38px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .wl-cross-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: 0.16s; }
+    .wl-cross-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
+    .wl-cross-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold); margin-bottom: 8px; }
+    .wl-cross-tag.green { background: rgba(16,185,129,0.12); color: #6ee7b7; border-color: rgba(16,185,129,0.35); }
+    .wl-cross-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .wl-cross-card p { font-size: 13px; color: var(--muted); }
+    .wl-cross-cta { font-size: 13px; font-weight: 700; color: var(--gold-light); }
+    .wl-cross-card.green-card .wl-cross-cta { color: #6ee7b7; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 32px; }
+    @media (max-width: 820px) { .tool-grid, .wl-cross-hub { grid-template-columns: 1fr; } }
+    @media print { .topbar, .controls, .wl-cross-hub, .copy-btn { display: none !important; } body { background: #fff; color: #111; } .card, .prompt-box { border-color: #cbd5e1; background: #f8fafc; color: #111; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="./ai-stack.html">
+        <svg class="logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="g2" x1="10" y1="50" x2="54" y2="12" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#fde68a"/></linearGradient></defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="url(#g2)" stroke-width="2.5"/>
+          <path d="M16 44L27 23L35 37L47 18" stroke="url(#g2)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="4.2" fill="#10b981"/>
+        </svg>
+        <span>Worklift<span class="gold">HQ</span></span>
+      </a>
+      <div class="actions">
+        <a class="btn-top" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">Prompt Vault</a>
+        <a class="btn-top" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
+        <a class="btn-top" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
+        <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="tag">DECEMBER 2026 VERIFIED</span>
+      <h1>2027 AI Agent &amp; Tool Switcher</h1>
+      <p>Filter the top December 2026 AI models and work agents by task or free tier—then copy the matched starter prompt in one click.</p>
+    </section>
+
+    <div class="controls">
+      <div class="control-row">
+        <input class="search-input" id="searchInput" type="search" placeholder="Search tools, tasks, or prompts (e.g., resume, PDF, voice, free)...">
+        <label class="free-toggle"><input type="checkbox" id="freeOnly"> $0 Free Tier Only</label>
+      </div>
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-cat="all">All (10)</button>
+        <button class="filter-btn" data-cat="writing">Writing &amp; Resumes</button>
+        <button class="filter-btn" data-cat="study">PDFs &amp; Study</button>
+        <button class="filter-btn" data-cat="voice">Voice &amp; Meetings</button>
+        <button class="filter-btn" data-cat="agents">Agents &amp; Planning</button>
+        <button class="filter-btn" data-cat="coding">Coding &amp; Build</button>
+      </div>
+    </div>
+
+    <div class="tool-grid" id="toolGrid"></div>
+
+    <section class="wl-cross-hub">
+      <a class="wl-cross-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
+        <div><span class="wl-cross-tag">TOOL #01</span><h3>20-Prompt AI Vault</h3><p>Copy-paste CRAFT, RISEN, CO-STAR, CoT, and Few-Shot prompts with search and PDF export.</p></div>
+        <span class="wl-cross-cta">Open Prompt Vault →</span>
+      </a>
+      <a class="wl-cross-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
+        <div><span class="wl-cross-tag">TOOL #02</span><h3>15-Min Sunday Reset</h3><p>Plan a realistic week with local auto-save, 80% energy cap, and habit scoring.</p></div>
+        <span class="wl-cross-cta">Open Weekly Planner →</span>
+      </a>
+      <a class="wl-cross-card green-card" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
+        <div><span class="wl-cross-tag green">FULL GUIDES</span><h3>WorkliftHQ Blog (Free)</h3><p>Read our complete December 2026 GPT-6.3 vs Gemini 4 vs Claude 5.6 guide &amp; career tutorials.</p></div>
+        <span class="wl-cross-cta">Read Full Guides ↗</span>
+      </a>
+    </section>
+
+    <footer>© 2026 WorkliftHQ — Click "Save as PDF" above anytime to keep your offline copy.</footer>
+  </main>
+
+  <script>
+    const DIRECT_LINK = "https://uplcm.com/4/12518301";
+    function goViaDirectLink(event, targetUrl) {
+      if (event) event.preventDefault();
+      try { window.open(DIRECT_LINK, "_blank", "noopener,noreferrer"); } catch (e) {}
+      setTimeout(() => { window.location.href = targetUrl; }, 120);
+      return false;
+    }
+    function safeCopy(text, done) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else fallbackCopy(text, done);
+    }
+    function fallbackCopy(text, done) {
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done();
+    }
+
+    const TOOLS = [
+      { id:1, name:"Claude Sonnet 5.6", cat:"writing", catLabel:"Writing & Resumes", isFree:true, price:"Free default (Dec 21, 2026)", desc:"Clean, natural prose with fewer AI clichés—now the default model on Claude's free tier.", best:"Resumes, cover letters, editing & emails", prompt:"Edit the draft below to sound like a sharp human wrote it quickly. Cut buzzwords, mix short and medium sentences, and keep every verified fact unchanged. [Paste Draft]" },
+      { id:2, name:"Claude Opus 5.6", cat:"coding", catLabel:"Coding & Build", isFree:false, price:"Pro $20/mo ($17 annual)", desc:"Anthropic's strongest Dec 2026 model for reading charts, dense docs, and complex coding at lower task cost.", best:"Deep document analysis & engineering", prompt:"Review the chart/spec below. List the 3 highest-risk assumptions, 2 missing checks, and the cleanest fix for each. Keep it under 200 words." },
+      { id:3, name:"ChatGPT GPT-6.3 Astra", cat:"voice", catLabel:"Voice & Meetings", isFree:false, price:"Plus $20/mo (3× usage)", desc:"OpenAI's Dec 11 flagship with native sound and video understanding—great for reviewing recordings directly.", best:"Video/audio reviews & all-in-one workflows", prompt:"From this meeting recording/notes: list (1) decisions made, (2) owner + deadline table, and (3) one unresolved risk waiting on feedback." },
+      { id:4, name:"ChatGPT Free (GPT-6 Luna)", cat:"writing", catLabel:"Writing & Resumes", isFree:true, price:"Free ($0)", desc:"Unlimited everyday text chat with capped uploads, voice, and deep research—best quick daily scratchpad.", best:"Fast drafts, brainstorming & Q&A", prompt:"Act as a practical editor. Give me 3 stronger subject lines and 1 tight 3-sentence version of the message below. Plain English only." },
+      { id:5, name:"Gemini Notebook (NotebookLM)", cat:"study", catLabel:"PDFs & Study", isFree:true, price:"Free ($0 • 100 notebooks)", desc:"Google's grounded study workspace: 50 sources/notebook, up to 500k words per PDF, strict inline citations.", best:"200-page PDFs, exams & cited research", prompt:"Using ONLY the uploaded PDF, give me 12 active-recall exam questions. Do NOT show answers until I reply with my attempts." },
+      { id:6, name:"Google Gemini 4 Live & Helium", cat:"voice", catLabel:"Voice & Meetings", isFree:true, price:"Free app / Plus & Pro perks", desc:"Real-time speech-to-speech translation in 70+ languages plus fast everyday tasks inside Gmail & Docs.", best:"Cross-language calls & Google Workspace", prompt:"Turn these rough bilingual meeting notes into one clean English summary email with 3 bullet takeaways and 2 next steps." },
+      { id:7, name:"Claude Quick Write (Voice)", cat:"voice", catLabel:"Voice & Meetings", isFree:true, price:"Free beta (Desktop)", desc:"Launched Dec 17, 2026: hold a key and speak into Outlook, Teams, or any text box—Claude cleans it up automatically.", best:"Fast hands-free replies in any app", prompt:"Clean up my dictated message below into 3 crisp, polite sentences without changing my meaning or adding corporate fluff." },
+      { id:8, name:"LayerPx", cat:"agents", catLabel:"Agents & Planning", isFree:true, price:"Free Coworking plan", desc:"#1 Product Hunt launch (Dec 17, 2026). Turns messy voice notes or chat dumps into a structured plan tree.", best:"Messy thinkers & project planning", prompt:"Convert this rambling voice dump into a 3-level plan tree: Goal -> Milestones -> First 15-minute physical step for each." },
+      { id:9, name:"Freebuff (Buffy)", cat:"coding", catLabel:"Coding & Build", isFree:true, price:"Free ($0, ad-supported)", desc:"#1 Product Hunt launch (Dec 8, 2026). Free assistant, coding agent, and simple website builder.", best:"Zero-budget coding & quick prototypes", prompt:"Build a clean, single-file responsive HTML landing page outline for [Topic] with 3 clear sections and mobile-first spacing." },
+      { id:10, name:"Claude Duet & ChatGPT Dots", cat:"agents", catLabel:"Agents & Planning", isFree:false, price:"Paid tiers only", desc:"Dec 2026 proactive background agents that watch inbox/calendar or run ongoing tasks between chats.", best:"Automating recurring admin workflows", prompt:"Draft my weekly inbox & calendar triage rule: which 3 message types should interrupt me, which batch at 4 PM, and which auto-archive." }
+    ];
+
+    let activeCat = "all";
+    const grid = document.getElementById("toolGrid");
+    const searchInput = document.getElementById("searchInput");
+    const freeOnly = document.getElementById("freeOnly");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const onlyFree = freeOnly.checked;
+      const list = TOOLS.filter(t => {
+        const mc = activeCat === "all" || t.cat === activeCat;
+        const mf = !onlyFree || t.isFree;
+        const mq = !q || (t.name + " " + t.desc + " " + t.best + " " + t.prompt + " " + t.price).toLowerCase().includes(q);
+        return mc && mf && mq;
+      });
+      if (!list.length) { grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:#9ca3af;">No matching tools found. Try clearing a filter.</div>`; return; }
+      grid.innerHTML = list.map(t => `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="badges">
+                <span class="badge">${t.catLabel}</span>
+                <span class="badge ${t.isFree ? 'free' : 'paid'}">${t.price}</span>
+              </div>
+              <h2>${t.name}</h2>
+            </div>
+          </div>
+          <p class="desc">${t.desc}</p>
+          <div class="prompt-box" id="pr-${t.id}">${t.prompt}</div>
+          <div class="card-foot">
+            <span class="best-for"><strong>Best for:</strong> ${t.best}</span>
+            <button class="copy-btn" data-id="${t.id}">Copy Prompt</button>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const text = document.getElementById("pr-" + btn.dataset.id).innerText;
+          safeCopy(text, () => {
+            btn.classList.add("copied"); btn.innerText = "Copied ✓";
+            setTimeout(() => { btn.classList.remove("copied"); btn.innerText = "Copy Prompt"; }, 1500);
+          });
+        });
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); activeCat = b.dataset.cat; render();
+    }));
+    searchInput.addEventListener("input", render);
+    freeOnly.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>
