@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkliftHQ | Free AI Tools, Prompts &amp; Productivity Hub</title>
+  <meta name="description" content="Explore all free WorkliftHQ interactive tools for AI prompts, weekly planning, and productivity workflows — no login required." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #0f141e;
+      --surface-2: #141b28;
+      --border: rgba(255,255,255,0.09);
+      --border-gold: rgba(245,158,11,0.45);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --emerald: #10b981;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 500px at 12% -5%, rgba(245,158,11,0.12), transparent 60%),
+        radial-gradient(700px 420px at 88% 10%, rgba(16,185,129,0.08), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(8,11,16,0.85);
+      backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 40;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 12px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .logo-word { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .logo-word span { color: var(--gold); }
+    .nav-btn {
+      font-size: 13px; font-weight: 700; color: #080b10;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      padding: 9px 16px; border-radius: 10px; text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .nav-btn:hover { transform: translateY(-1px); opacity: 0.94; }
+    .hero { padding: 56px 0 30px; text-align: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(245,158,11,0.1); border: 1px solid var(--border-gold);
+      color: var(--gold-light); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px); font-weight: 900;
+      letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px;
+    }
+    h1 .gold-grad {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead { color: var(--muted); font-size: 16.5px; max-width: 640px; margin: 0 auto; }
+
+    .controls {
+      margin: 28px auto 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-pill {
+      background: var(--surface-2); color: var(--muted);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: 0.18s ease;
+    }
+    .filter-pill:hover { color: #fff; border-color: rgba(255,255,255,0.22); }
+    .filter-pill.active {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #080b10; border-color: transparent; font-weight: 700;
+    }
+    .search-wrap { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; max-width: 340px; }
+    .search-wrap input {
+      width: 100%; background: var(--bg); color: #fff;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 14px; font-size: 13.5px; outline: none;
+    }
+    .search-wrap input:focus { border-color: var(--gold); }
+    .count-pill { font-size: 12px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+
+    .hub-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; margin-bottom: 34px;
+    }
+    .hub-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 24px; text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .hub-card:hover {
+      transform: translateY(-3px); border-color: var(--border-gold);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+    }
+    .hub-badge {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+      background: rgba(245,158,11,0.12); color: var(--gold-light);
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+    .hub-badge.emerald {
+      background: rgba(16,185,129,0.12); color: #6ee7b7;
+      border-color: rgba(16,185,129,0.35);
+    }
+    .hub-card h3 { font-size: 19px; font-weight: 800; color: #fff; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .hub-card p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .hub-link { font-size: 13.5px; font-weight: 700; color: var(--gold-light); }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 40px 20px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 16px;
+      color: var(--muted); font-size: 14.5px;
+    }
+
+    .blog-banner {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(15,20,30,0.95));
+      border: 1px solid rgba(16,185,129,0.35); border-radius: 20px;
+      padding: 28px 30px; margin-bottom: 48px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .blog-banner h2 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .blog-banner p { color: var(--muted); font-size: 14.5px; max-width: 560px; }
+    .btn-emerald {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff; font-weight: 700; font-size: 14px;
+      padding: 12px 20px; border-radius: 12px; text-decoration: none;
+      white-space: nowrap; transition: transform 0.15s ease;
+    }
+    .btn-emerald:hover { transform: translateY(-1px); }
+    footer {
+      border-top: 1px solid var(--border); padding: 26px 0 36px;
+      text-align: center; font-size: 13px; color: var(--muted);
+    }
+    footer a { color: var(--gold-light); text-decoration: none; }
+  </style>
+</head>
+<body data-wlhq-tool="home">
+  <header>
+    <div class="container nav">
+      <a class="logo" href="./home.html" aria-label="WorkliftHQ Home">
+        <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="wlGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/>
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="60" height="60" rx="16" fill="#0c1018" stroke="url(#wlGrad)" stroke-width="2.5"/>
+          <path d="M16 44L27 23L35 37L47 18" stroke="url(#wlGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="48" cy="18" r="4.2" fill="#10b981"/>
+        </svg>
+        <span class="logo-word">Worklift<span>HQ</span></span>
+      </a>
+      <a class="nav-btn" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Read Full Guides ↗</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">FREE TOOLS HUB • ZERO LOGIN REQUIRED</div>
+      <h1>Every Free <span class="gold-grad">WorkliftHQ</span> Tool in One Place</h1>
+      <p class="lead">Browse all interactive AI prompt vaults, planners, and workflow switchers. Every card below opens directly with zero redirects.</p>
+    </section>
+
+    <section class="controls" aria-label="Filter tools">
+      <div class="pills" id="homeFilterPills"></div>
+      <div class="search-wrap">
+        <input type="search" id="homeSearch" placeholder="Search tools, prompts, planners..." aria-label="Search tools" />
+        <span class="count-pill" id="homeToolCount"></span>
+      </div>
+    </section>
+
+    <section class="hub-grid" id="homeToolsGrid" aria-label="All WorkliftHQ tools">
+      <a class="hub-card" href="./index.html" data-cat="AI Prompts" data-tags="ai prompts writing chatgpt productivity">
+        <div>
+          <span class="hub-badge">TOOL #01 • PROMPT VAULT</span>
+          <h3>The 20-Prompt AI Vault</h3>
+          <p>Copy-paste expert prompts built on CRAFT, RISEN, CO-STAR, Chain-of-Thought, and Few-Shot frameworks with search and PDF export.</p>
+        </div>
+        <span class="hub-link">Open Prompt Vault →</span>
+      </a>
+      <a class="hub-card" href="./planner.html" data-cat="Productivity" data-tags="productivity planning habits weekly focus">
+        <div>
+          <span class="hub-badge">TOOL #02 • WEEKLY SYSTEM</span>
+          <h3>15-Minute Sunday Reset Planner</h3>
+          <p>Plan a realistic week without burnout. Auto-saves in your browser, tracks weekly habits, and prints cleanly to PDF.</p>
+        </div>
+        <span class="hub-link">Open Weekly Planner →</span>
+      </a>
+      <a class="hub-card" href="./ai-stack.html" data-cat="AI Tools" data-tags="ai agents chatgpt gemini claude productivity">
+        <div>
+          <span class="hub-badge">TOOL #03 • 2027 SWITCHER</span>
+          <h3>2027 AI Agent &amp; Tool Switcher</h3>
+          <p>Compare 10 December 2026 launches by task or $0 free tier and copy 10 verified starter prompts instantly.</p>
+        </div>
+        <span class="hub-link">Open AI Switcher →</span>
+      </a>
+    </section>
+
+    <section class="blog-banner" aria-label="WorkliftHQ Editorial Blog">
+      <div>
+        <span class="hub-badge emerald">100% FREE • EDITORIAL GUIDES</span>
+        <h2>Want the Full Step-by-Step Guides?</h2>
+        <p>Read our complete, ad-free tutorials on AI workflows, ATS resumes, studying 200-page PDFs with free tools, and realistic weekly planning.</p>
+      </div>
+      <a class="btn-emerald" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Visit WorkliftHQ Blog ↗</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 WorkliftHQ • Practical AI Workflows &amp; Productivity Systems •
+      <a href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Editorial Blog</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function runFallback() {
+        var grid = document.getElementById("homeToolsGrid");
+        var pillsWrap = document.getElementById("homeFilterPills");
+        var searchInput = document.getElementById("homeSearch");
+        var countEl = document.getElementById("homeToolCount");
+        if (!grid || !pillsWrap || pillsWrap.children.length > 0) return;
+
+        var cards = Array.prototype.slice.call(grid.querySelectorAll(".hub-card"));
+        var cats = ["All Tools"];
+        cards.forEach(function (c) {
+          var cat = c.getAttribute("data-cat") || "Tools";
+          if (cats.indexOf(cat) === -1) cats.push(cat);
+        });
+        var active = "All Tools";
+        function apply() {
+          var q = ((searchInput && searchInput.value) || "").trim().toLowerCase();
+          var visible = 0;
+          cards.forEach(function (c) {
+            var cat = c.getAttribute("data-cat") || "";
+            var txt = (c.textContent + " " + (c.getAttribute("data-tags") || "")).toLowerCase();
+            var ok = (active === "All Tools" || cat === active) && (!q || txt.indexOf(q) !== -1);
+            c.style.display = ok ? "" : "none";
+            if (ok) visible++;
+          });
+          if (countEl) countEl.textContent = visible + (visible === 1 ? " tool" : " tools");
+        }
+        cats.forEach(function (cat) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "filter-pill" + (cat === active ? " active" : "");
+          b.textContent = cat;
+          b.addEventListener("click", function () {
+            active = cat;
+            pillsWrap.querySelectorAll(".filter-pill").forEach(function (x) {
+              x.classList.toggle("active", x === b);
+            });
+            apply();
+          });
+          pillsWrap.appendChild(b);
+        });
+        if (searchInput) searchInput.addEventListener("input", apply);
+        apply();
+      }
+      window.addEventListener("load", function () { setTimeout(runFallback, 150); });
+    })();
+  </script>
+  <script src="./hub-nav.js" defer></script>
+</body>
+</html>
