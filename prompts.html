@@ -122,7 +122,7 @@
     .wl-cross-hub {
       margin-top: 38px;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
     .wl-cross-card {
@@ -163,7 +163,7 @@
     @media print { .wl-cross-hub, .btn-nav-extra { display: none !important; } }
   </style>
 </head>
-<body>
+<body data-wlhq-tool="prompts">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="./index.html">
@@ -182,8 +182,7 @@
         <span>Worklift<span class="gold">HQ</span></span>
       </a>
       <div class="actions">
-        <a class="btn-top btn-nav-extra" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
-        <a class="btn-top btn-nav-extra" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
+        <span data-wlhq-nav="top" style="display:contents;"></span>
         <a class="btn-top" href="./index.html">Home</a>
         <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
       </div>
@@ -210,24 +209,7 @@
 
     <section class="grid" id="promptsGrid"></section>
 
-    <section class="wl-cross-hub" aria-label="More WorkliftHQ resources">
-      <a class="wl-cross-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
-        <div>
-          <span class="wl-cross-tag">NEW TOOL</span>
-          <h3>15-Minute Sunday Reset Planner</h3>
-          <p>Turn these prompts into action with an interactive weekly planner featuring browser auto-save, habit scoring, and PDF export.</p>
-        </div>
-        <span class="wl-cross-cta">Open Weekly Planner →</span>
-      </a>
-      <a class="wl-cross-card green-card" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
-        <div>
-          <span class="wl-cross-tag green">FULL GUIDES</span>
-          <h3>Read WorkliftHQ Editorial Blog</h3>
-          <p>Step-by-step articles on ATS resume tailoring, prompt engineering mastery, AI study workflows, and burnout-free planning.</p>
-        </div>
-        <span class="wl-cross-cta">Read Full Guides ↗</span>
-      </a>
-    </section>
+    <section class="wl-cross-hub" data-wlhq-hub="tool" aria-label="More WorkliftHQ resources"></section>
 
     <footer>© 2026 WorkliftHQ — Click "Save as PDF" above to keep your permanent copy.</footer>
   </main>
@@ -443,5 +425,6 @@
       return false;
     }
   </script>
+  <script src="./hub-nav.js" defer></script>
 </body>
 </html>

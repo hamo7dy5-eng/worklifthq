@@ -207,7 +207,7 @@
     }
 
     .hub-section { margin: 12px 0 42px; }
-    .hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 18px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
     .hub-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -258,7 +258,7 @@
     }
   </style>
 </head>
-<body>
+<body data-wlhq-tool="planner">
   <header class="nav">
     <div class="container nav-inner">
       <a class="logo" href="./index.html" aria-label="WorkliftHQ" onclick="return goViaDirectLink(event, './index.html')">
@@ -277,8 +277,7 @@
         <span class="logo-word">Worklift<span>HQ</span></span>
       </a>
       <div class="nav-links">
-        <a class="nav-ghost" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">AI Prompt Vault</a>
-        <a class="nav-ghost" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides</a>
+        <span data-wlhq-nav="ghost" style="display:contents;"></span>
         <a class="nav-btn" href="#unlock">Get Free Planner</a>
       </div>
     </div>
@@ -373,13 +372,7 @@
         <h2>Explore More Free Tools &amp; Guides</h2>
         <p>Pair your weekly reset with proven AI prompt frameworks and full tutorials:</p>
       </div>
-      <div class="hub-grid">
-        <a class="hub-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
-          <div>
-            <span class="hub-badge">TOOL #01 • PROMPT VAULT</span>
-            <h3>The 20-Prompt AI Vault</h3>
-            <p>Copy-paste expert prompts built on CRAFT, RISEN, CO-STAR, Chain-of-Thought, and Few-Shot frameworks with search and PDF export.</p>
-          </div>
+      <div class="hub-grid" data-wlhq-hub="gate"></div>
           <span class="hub-link">Explore Prompt Vault →</span>
         </a>
         <a class="hub-card blog" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
@@ -497,5 +490,6 @@
       return false;
     }
   </script>
+  <script src="./hub-nav.js" defer></script>
 </body>
 </html>

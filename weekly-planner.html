@@ -95,7 +95,7 @@
     }
     .cover h1 span { color: #f59e0b; }
     .cover p.lead { font-size: 18px; color: #cbd5e1; max-width: 560px; margin-bottom: 34px; }
-    .cover-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 580px; }
+    .cover-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; max-width: 580px; }
     .cover-item {
       background: rgba(255,255,255,0.05);
       border: 1px solid rgba(255,255,255,0.10);
@@ -342,15 +342,14 @@
     @media print { .wl-cross-hub, .wl-footer { display: none !important; } }
   </style>
 </head>
-<body>
+<body data-wlhq-tool="planner">
   <div class="toolbar">
     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
       <span><strong>WorkliftHQ</strong> • Interactive 4-Page Weekly Planner</span>
       <span class="save-pill" id="saveStatus">Auto-Save Ready</span>
     </div>
     <div class="btns" style="flex-wrap:wrap;">
-      <a class="btn btn-link" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">AI Prompt Vault</a>
-      <a class="btn btn-link" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
+      <span data-wlhq-nav="planner" style="display:contents;"></span>
       <button class="btn btn-ghost" id="clearBtn" onclick="confirmReset()">Clear Inputs</button>
       <button class="btn btn-gold" onclick="window.print()">Save as PDF / Print</button>
     </div>
@@ -508,24 +507,7 @@
     <footer class="p-foot"><span>© 2026 WorkliftHQ • Personal Use Only</span><span>Page 4 of 4</span></footer>
   </section>
 
-  <section class="wl-cross-hub" aria-label="More WorkliftHQ resources">
-    <a class="wl-cross-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
-      <div>
-        <span class="wl-cross-tag">TOOL #01 • PROMPT VAULT</span>
-        <h3>The 20-Prompt AI Vault</h3>
-        <p>Copy-paste expert prompts built on CRAFT, RISEN, CO-STAR, Chain-of-Thought, and Few-Shot frameworks with search and PDF export.</p>
-      </div>
-      <span class="wl-cross-cta">Explore Prompt Vault →</span>
-    </a>
-    <a class="wl-cross-card green-card" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
-      <div>
-        <span class="wl-cross-tag green">FULL GUIDES</span>
-        <h3>Read WorkliftHQ Editorial Blog</h3>
-        <p>Step-by-step articles on ATS resume tailoring, prompt engineering mastery, AI study workflows, and burnout-free planning.</p>
-      </div>
-      <span class="wl-cross-cta">Read Full Guides ↗</span>
-    </a>
-  </section>
+  <section class="wl-cross-hub" data-wlhq-hub="tool" aria-label="More WorkliftHQ resources"></section>
   <footer class="wl-footer">© 2026 WorkliftHQ — Click "Save as PDF / Print" above to keep your permanent copy.</footer>
 
   <script>
@@ -678,5 +660,6 @@
       return false;
     }
   </script>
+  <script src="./hub-nav.js" defer></script>
 </body>
 </html>

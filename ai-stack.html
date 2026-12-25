@@ -98,7 +98,7 @@
     .sec-head p { color: var(--muted); font-size: 14.5px; }
 
     .hub-section { margin: 16px 0 44px; }
-    .hub-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 18px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; }
     .hub-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; transition: transform 0.18s ease, border-color 0.18s ease; }
     .hub-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
     .hub-badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold); margin-bottom: 8px; }
@@ -113,7 +113,7 @@
     @media (max-width: 640px) { .nav-ghost { display: none; } .unlock-panel { padding: 30px 18px; } }
   </style>
 </head>
-<body>
+<body data-wlhq-tool="ai-stack">
   <header class="nav">
     <div class="container nav-inner">
       <a class="logo" href="./index.html" aria-label="WorkliftHQ" onclick="return goViaDirectLink(event, './index.html')">
@@ -126,9 +126,7 @@
         <span class="logo-word">Worklift<span>HQ</span></span>
       </a>
       <div class="nav-links">
-        <a class="nav-ghost" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">Prompt Vault</a>
-        <a class="nav-ghost" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
-        <a class="nav-ghost" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides</a>
+        <span data-wlhq-nav="ghost" style="display:contents;"></span>
         <a class="nav-btn" href="#unlock">Open Switcher</a>
       </div>
     </div>
@@ -191,9 +189,7 @@
         <h2>Explore More Free WorkliftHQ Tools &amp; Guides</h2>
         <p>Pair the right AI tool with proven prompts and weekly planning:</p>
       </div>
-      <div class="hub-grid">
-        <a class="hub-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
-          <div><span class="hub-badge">TOOL #01</span><h3>20-Prompt AI Vault</h3><p>Structured prompts built on CRAFT, RISEN, CO-STAR, CoT, and Few-Shot with search and PDF export.</p></div>
+      <div class="hub-grid" data-wlhq-hub="gate"></div>
           <span class="hub-link">Open Prompt Vault →</span>
         </a>
         <a class="hub-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
@@ -281,5 +277,6 @@
     window.addEventListener("pageshow", checkState);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) checkState(); });
   </script>
+  <script src="./hub-nav.js" defer></script>
 </body>
 </html>

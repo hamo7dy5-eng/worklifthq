@@ -47,7 +47,7 @@
     .best-for { font-size: 12.5px; color: var(--muted); }
     .copy-btn { font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border-gold); background: var(--gold-soft); color: var(--gold-light); cursor: pointer; }
     .copy-btn.copied { background: var(--emerald); color: #080b10; border-color: var(--emerald); }
-    .wl-cross-hub { margin-top: 38px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .wl-cross-hub { margin-top: 38px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
     .wl-cross-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; text-decoration: none; color: var(--text); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; transition: 0.16s; }
     .wl-cross-card:hover { transform: translateY(-2px); border-color: var(--border-gold); }
     .wl-cross-tag { display: inline-block; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--gold-soft); color: var(--gold-light); border: 1px solid var(--border-gold); margin-bottom: 8px; }
@@ -61,7 +61,7 @@
     @media print { .topbar, .controls, .wl-cross-hub, .copy-btn { display: none !important; } body { background: #fff; color: #111; } .card, .prompt-box { border-color: #cbd5e1; background: #f8fafc; color: #111; } }
   </style>
 </head>
-<body>
+<body data-wlhq-tool="ai-stack">
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="./ai-stack.html">
@@ -74,9 +74,7 @@
         <span>Worklift<span class="gold">HQ</span></span>
       </a>
       <div class="actions">
-        <a class="btn-top" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">Prompt Vault</a>
-        <a class="btn-top" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">Weekly Planner</a>
-        <a class="btn-top" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">Guides ↗</a>
+        <span data-wlhq-nav="top" style="display:contents;"></span>
         <button class="btn-top btn-print" onclick="window.print()">Save as PDF</button>
       </div>
     </div>
@@ -106,20 +104,7 @@
 
     <div class="tool-grid" id="toolGrid"></div>
 
-    <section class="wl-cross-hub">
-      <a class="wl-cross-card" href="./index.html" onclick="return goViaDirectLink(event, './index.html')">
-        <div><span class="wl-cross-tag">TOOL #01</span><h3>20-Prompt AI Vault</h3><p>Copy-paste CRAFT, RISEN, CO-STAR, CoT, and Few-Shot prompts with search and PDF export.</p></div>
-        <span class="wl-cross-cta">Open Prompt Vault →</span>
-      </a>
-      <a class="wl-cross-card" href="./planner.html" onclick="return goViaDirectLink(event, './planner.html')">
-        <div><span class="wl-cross-tag">TOOL #02</span><h3>15-Min Sunday Reset</h3><p>Plan a realistic week with local auto-save, 80% energy cap, and habit scoring.</p></div>
-        <span class="wl-cross-cta">Open Weekly Planner →</span>
-      </a>
-      <a class="wl-cross-card green-card" href="https://worklifthq.blogspot.com/" target="_blank" rel="noopener">
-        <div><span class="wl-cross-tag green">FULL GUIDES</span><h3>WorkliftHQ Blog (Free)</h3><p>Read our complete December 2026 GPT-6.3 vs Gemini 4 vs Claude 5.6 guide &amp; career tutorials.</p></div>
-        <span class="wl-cross-cta">Read Full Guides ↗</span>
-      </a>
-    </section>
+    <section class="wl-cross-hub" data-wlhq-hub="tool" aria-label="More WorkliftHQ resources"></section>
 
     <footer>© 2026 WorkliftHQ — Click "Save as PDF" above anytime to keep your offline copy.</footer>
   </main>
@@ -211,5 +196,6 @@
     freeOnly.addEventListener("change", render);
     render();
   </script>
+  <script src="./hub-nav.js" defer></script>
 </body>
 </html>
