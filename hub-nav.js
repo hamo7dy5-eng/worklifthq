@@ -12,7 +12,7 @@
  * - Monetag Direct Link stays ONLY inside each tool page's unlock button.
  */
 (function () {
-  var WLHQ_HOME_URL = "./index.html";
+  var WLHQ_HOME_URL = "./home.html";
   var WLHQ_BLOG = {
     badge: "FREE • EDITORIAL GUIDES",
     navLabel: "Guides ↗",
@@ -32,7 +32,7 @@
       title: "The 20-Prompt AI Vault",
       desc: "Copy-paste expert prompts built on CRAFT, RISEN, CO-STAR, Chain-of-Thought, and Few-Shot frameworks with search and PDF export.",
       cta: "Open Prompt Vault →",
-      href: "./prompt-vault.html"
+      href: "./index.html"
     },
     {
       id: "planner",
